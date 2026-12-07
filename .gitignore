@@ -18,3 +18,6 @@ Thumbs.db
 # EDA 工程临时文件（按需取消注释）
 # *.epro
 # *.epro.lock
+
+# 本机项目记忆/会话数据
+.workbuddy/
