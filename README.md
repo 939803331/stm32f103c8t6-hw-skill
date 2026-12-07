@@ -78,6 +78,15 @@ node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/de
 实测复刻精度：器件 23/23、坐标 0 偏差、网表 18/18 完全一致、电源符号 29/29、注释 8/8。
 细节与已知问题见 [references/reference-design-rx-usb.md](references/reference-design-rx-usb.md)。
 
+**只要纯 MCU 最小系统**（去掉 USB 取电 / LDO / nRF24L01）用派生版，15 器件、9 网络、重新排过版：
+
+```bash
+node tools/make-core-only.mjs
+node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
+node tools/check-layout.mjs          # 重叠检测：0
+node tools/export-page.mjs out.png PNG
+```
+
 想把**别的图**也变成样例：`tools/extract-sch.mjs`（抓）→ `tools/analyze-design.mjs`（解析）→ 得到同结构的 `design.json`。
 
 ### 落到嘉立创EDA
@@ -122,6 +131,9 @@ tools/
   extract-sch.mjs                从运行中的 EDA 抓取原理图（器件/导线/引脚/权威网表）
   analyze-design.mjs             解析成 design.json（网表重建 + 交叉校验）
   compare-sch.mjs                复刻保真度比对
+  make-core-only.mjs             派生纯 MCU 精简版（去 USB/LDO/nRF24L01）
+  check-layout.mjs               图元包围盒重叠检测（排版自检）
+  export-page.mjs                导出原理图 PNG/PDF 预览
 examples/
   minimal-bringup.md             从零到一个能跑的板子的完整实例
 ```

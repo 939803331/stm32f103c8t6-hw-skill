@@ -115,6 +115,17 @@ node tools/compare-sch.mjs --a assets/reference-designs/rx-usb/source-raw.json -
 
 **要改布局**就改 `design.json`（`parts[].x/y`、`wires[].line`），不用动脚本。
 **要把别的图也变成样例**，跑 `tools/extract-sch.mjs` → `tools/analyze-design.mjs` 就得到同结构的 design.json。
+**只要纯 MCU 最小系统**（去掉 USB 取电/LDO/nRF24L01），用派生版：
+
+```bash
+node tools/make-core-only.mjs     # → design-core-only.json（15 器件 / 9 网络）
+node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
+node tools/check-layout.mjs       # 包围盒重叠检测，应为 0
+node tools/export-page.mjs preview.png PNG   # 导出预览图核对版式
+```
+
+排版美化规则（MCU 两侧留白、信号线成列、电源符号朝向、密集排针用阶梯引线、竖排标签拉平）见
+[references/reference-design-rx-usb.md](references/reference-design-rx-usb.md#美化规则改布局时照这个来)。
 
 复刻时踩过的坑（改脚本前必读）：
 
