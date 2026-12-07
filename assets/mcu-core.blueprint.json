@@ -1,0 +1,354 @@
+{
+  "module": "stm32f103c8t6-core",
+  "version": "0.1.0",
+  "description": "STM32F103C8T6 最小系统核心电路蓝图：MCU + 电源去耦 + HSE + 复位 + BOOT + SWD",
+  "mcu": {
+    "part": "STM32F103C8T6",
+    "package": "LQFP-48",
+    "pins": 48
+  },
+  "coordinateSystem": {
+    "unit": "0.01inch",
+    "note": "原理图坐标单位为 0.01 英寸（10mil）。1mm ≈ 3.937 单位。PCB 坐标为 1mil，注意换算。"
+  },
+  "options": {
+    "hse": true,
+    "lse": false,
+    "usb": false,
+    "can": false,
+    "resetButton": true,
+    "ispJumper": true,
+    "vddaFilter": true,
+    "boot1Pulldown": true
+  },
+  "components": [
+    {
+      "ref": "U1",
+      "device": "STM32F103C8T6",
+      "value": "STM32F103C8T6",
+      "footprint": "LQFP-48_L7.0-W7.0-P0.50",
+      "x": 500,
+      "y": 400,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "note": "核心 MCU，先定它的位置"
+    },
+    {
+      "ref": "Y1",
+      "device": "Crystal",
+      "value": "8MHz",
+      "footprint": "HC-49S_SMD",
+      "x": 420,
+      "y": 250,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "hse",
+      "note": "无源晶振，CL 按规格书；禁贴有源晶振"
+    },
+    {
+      "ref": "C1",
+      "device": "CAP",
+      "value": "15pF",
+      "footprint": "0603",
+      "x": 396,
+      "y": 250,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "hse",
+      "note": "HSE 负载电容，按 C=2x(CL-Cstray) 计算"
+    },
+    {
+      "ref": "C2",
+      "device": "CAP",
+      "value": "15pF",
+      "footprint": "0603",
+      "x": 444,
+      "y": 250,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "hse",
+      "note": "HSE 负载电容"
+    },
+    {
+      "ref": "C3",
+      "device": "CAP",
+      "value": "100nF",
+      "footprint": "0603",
+      "x": 640,
+      "y": 360,
+      "rotation": 0,
+      "note": "VDD_1(24) 独立去耦"
+    },
+    {
+      "ref": "C4",
+      "device": "CAP",
+      "value": "100nF",
+      "footprint": "0603",
+      "x": 640,
+      "y": 400,
+      "rotation": 0,
+      "note": "VDD_2(36) 独立去耦"
+    },
+    {
+      "ref": "C5",
+      "device": "CAP",
+      "value": "100nF",
+      "footprint": "0603",
+      "x": 640,
+      "y": 440,
+      "rotation": 0,
+      "note": "VDD_3(48) 独立去耦"
+    },
+    {
+      "ref": "C6",
+      "device": "CAP",
+      "value": "4.7uF",
+      "footprint": "0805",
+      "x": 700,
+      "y": 400,
+      "rotation": 0,
+      "note": "芯片级储能电容"
+    },
+    {
+      "ref": "R1",
+      "device": "RES",
+      "value": "10k",
+      "footprint": "0603",
+      "x": 350,
+      "y": 360,
+      "rotation": 90,
+      "note": "NRST 上拉到 +3V3"
+    },
+    {
+      "ref": "C7",
+      "device": "CAP",
+      "value": "100nF",
+      "footprint": "0603",
+      "x": 330,
+      "y": 400,
+      "rotation": 90,
+      "note": "NRST 滤波到 GND，不得超过 1uF"
+    },
+    {
+      "ref": "SW1",
+      "device": "SW-PUSH",
+      "value": "RESET",
+      "footprint": "SW-SMD_3x4",
+      "x": 310,
+      "y": 440,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "resetButton",
+      "note": "手动复位按键，一端接 NRST 一端接 GND"
+    },
+    {
+      "ref": "R2",
+      "device": "RES",
+      "value": "10k",
+      "footprint": "0603",
+      "x": 500,
+      "y": 560,
+      "rotation": 90,
+      "note": "BOOT0(44) 下拉到 GND，必装"
+    },
+    {
+      "ref": "J2",
+      "device": "HEADER-1x2",
+      "value": "BOOT0-ISP",
+      "footprint": "HDR-1x2-P2.54",
+      "x": 530,
+      "y": 560,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "ispJumper",
+      "note": "2pin 跳线，短接到 +3V3 进串口 ISP 下载"
+    },
+    {
+      "ref": "R3",
+      "device": "RES",
+      "value": "10k",
+      "footprint": "0603",
+      "x": 570,
+      "y": 560,
+      "rotation": 90,
+      "optional": true,
+      "optionKey": "boot1Pulldown",
+      "note": "BOOT1/PB2(20) 下拉，防 BOOT0 误为 1"
+    },
+    {
+      "ref": "FB1",
+      "device": "FERRITE-BEAD",
+      "value": "120R@100MHz",
+      "footprint": "0603",
+      "x": 340,
+      "y": 250,
+      "rotation": 90,
+      "optional": true,
+      "optionKey": "vddaFilter",
+      "note": "VDDA 隔离；无 ADC 需求可用 0R 代替"
+    },
+    {
+      "ref": "C8",
+      "device": "CAP",
+      "value": "100nF",
+      "footprint": "0603",
+      "x": 320,
+      "y": 290,
+      "rotation": 90,
+      "optional": true,
+      "optionKey": "vddaFilter",
+      "note": "VDDA 高频滤波，贴 pin 9"
+    },
+    {
+      "ref": "C9",
+      "device": "CAP",
+      "value": "1uF",
+      "footprint": "0603",
+      "x": 300,
+      "y": 290,
+      "rotation": 90,
+      "optional": true,
+      "optionKey": "vddaFilter",
+      "note": "VDDA 低频滤波"
+    },
+    {
+      "ref": "J1",
+      "device": "HEADER-1x4",
+      "value": "SWD",
+      "footprint": "HDR-1x4-P2.54",
+      "x": 760,
+      "y": 340,
+      "rotation": 0,
+      "note": "SWD 调试口：1=3V3 2=SWDIO 3=SWCLK 4=GND"
+    },
+    {
+      "ref": "Y2",
+      "device": "Crystal",
+      "value": "32.768kHz",
+      "footprint": "SMD3215",
+      "x": 420,
+      "y": 180,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "lse",
+      "note": "RTC 晶振，仅启用 RTC 时安装"
+    },
+    {
+      "ref": "C10",
+      "device": "CAP",
+      "value": "6pF",
+      "footprint": "0603",
+      "x": 396,
+      "y": 180,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "lse",
+      "note": "LSE 负载电容（CL=6pF 时）"
+    },
+    {
+      "ref": "C11",
+      "device": "CAP",
+      "value": "6pF",
+      "footprint": "0603",
+      "x": 444,
+      "y": 180,
+      "rotation": 0,
+      "optional": true,
+      "optionKey": "lse",
+      "note": "LSE 负载电容"
+    }
+  ],
+  "nets": [
+    {
+      "name": "+3V3",
+      "class": "power",
+      "pins": ["U1.1", "U1.24", "U1.36", "U1.48", "C3.1", "C4.1", "C5.1", "C6.1", "R1.1", "J1.1", "J2.1", "FB1.1"],
+      "note": "U1.1=VBAT 直连 3V3（不用 RTC 电池时）；FB1.1 为 VDDA 滤波入口"
+    },
+    {
+      "name": "GND",
+      "class": "power",
+      "pins": ["U1.8", "U1.23", "U1.35", "U1.47", "C1.2", "C2.2", "C3.2", "C4.2", "C5.2", "C6.2", "C7.2", "C8.2", "C9.2", "R2.2", "R3.2", "J1.4"],
+      "note": "U1.8=VSSA，整片地不分割"
+    },
+    {
+      "name": "VDDA",
+      "class": "power",
+      "pins": ["U1.9", "FB1.2", "C8.1", "C9.1"],
+      "note": "经 FB1 从 +3V3 隔离而来"
+    },
+    {
+      "name": "NRST",
+      "class": "reset",
+      "pins": ["U1.7", "R1.2", "C7.1", "SW1.1"],
+      "note": "10k 上拉 + 100nF 到地 + 可选按键"
+    },
+    {
+      "name": "BOOT0",
+      "class": "config",
+      "pins": ["U1.44", "R2.1", "J2.2"],
+      "note": "10k 下拉；J2 短接到 3V3 进 ISP"
+    },
+    {
+      "name": "BOOT1",
+      "class": "config",
+      "pins": ["U1.20", "R3.1"],
+      "note": "PB2，10k 下拉"
+    },
+    {
+      "name": "HSE_IN",
+      "pins": ["U1.5", "Y1.1", "C1.1"],
+      "note": "PD0-OSC_IN"
+    },
+    {
+      "name": "HSE_OUT",
+      "pins": ["U1.6", "Y1.2", "C2.1"],
+      "note": "PD1-OSC_OUT"
+    },
+    {
+      "name": "SWDIO",
+      "pins": ["U1.34", "J1.2"],
+      "note": "PA13"
+    },
+    {
+      "name": "SWCLK",
+      "pins": ["U1.37", "J1.3"],
+      "note": "PA14"
+    },
+    {
+      "name": "LSE_IN",
+      "pins": ["U1.3", "Y2.1", "C10.1"],
+      "optional": true,
+      "optionKey": "lse",
+      "note": "PC14，仅 RTC 时使用"
+    },
+    {
+      "name": "LSE_OUT",
+      "pins": ["U1.4", "Y2.2", "C11.1"],
+      "optional": true,
+      "optionKey": "lse",
+      "note": "PC15"
+    }
+  ],
+  "decoupling": [
+    { "pin": "U1.24", "cap": "C3", "maxDistanceMm": 2 },
+    { "pin": "U1.36", "cap": "C4", "maxDistanceMm": 2 },
+    { "pin": "U1.48", "cap": "C5", "maxDistanceMm": 2 },
+    { "pin": "U1.9", "cap": "C8", "maxDistanceMm": 2 },
+    { "pin": "U1.1", "cap": "C6", "maxDistanceMm": 5 }
+  ],
+  "constraints": [
+    { "id": "PWR-01", "rule": "all-power-pins-connected", "severity": "error" },
+    { "id": "PWR-02", "rule": "each-vdd-has-own-cap", "severity": "error" },
+    { "id": "RST-01", "rule": "nrst-pullup-present", "severity": "error" },
+    { "id": "RST-02", "rule": "nrst-cap-present", "severity": "error" },
+    { "id": "BOOT-01", "rule": "boot0-pulldown-present", "severity": "error" },
+    { "id": "CLK-01", "rule": "hse-has-load-caps", "severity": "error" },
+    { "id": "DBG-01", "rule": "swd-exported", "severity": "error" },
+    { "id": "DBG-02", "rule": "swd-pins-not-reused", "severity": "warn" },
+    { "id": "VDDA-01", "rule": "vdda-filtered", "severity": "warn" },
+    { "id": "USB-01", "rule": "no-external-dp-pullup", "severity": "warn" }
+  ]
+}

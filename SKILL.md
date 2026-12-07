@@ -1,0 +1,115 @@
+---
+name: stm32f103c8t6-hw
+description: >-
+  STM32F103C8T6 最小系统硬件复用技能。把 LQFP48 的电源/去耦、HSE 晶振、复位、BOOT0、SWD 调试口
+  这一套「MCU 核心电路」沉淀成可移植模块，新项目直接搬用，不必重画原理图。
+  触发词：STM32F103C8T6 / F103C8 / C8T6 / 最小系统 / 核心板 / LQFP48 / 原理图 / PCB / 移植。
+  适用场景：新建 STM32 项目、给已有底板加 MCU、把旧项目从 F103 换到新板、快速出一版验证板。
+license: MIT
+compatibility: Node.js 18+；PCB 自动化部分需嘉立创EDA(EasyEDA)专业版 + run-api-gateway 扩展
+metadata:
+  version: "0.1.0"
+  mcu: STM32F103C8T6
+  package: LQFP-48
+---
+
+# STM32F103C8T6 硬件复用技能
+
+目标只有一个：**新项目里 15 分钟内把 MCU 核心电路搬完，然后专心画业务电路。**
+
+核心电路 = MCU + 电源/去耦 + HSE 晶振 + 复位 + BOOT0 + SWD + 必要 IO 引出。
+这些电路在 99% 的 F103C8 项目里长得一模一样，差别只在「要不要 LSE」「要不要 USB」「IO 怎么引」。
+
+## 什么时候用
+
+- 新建 F103C8T6 项目，不想再抄一遍最小系统
+- 从旧项目复制原理图，但怕漏了去耦或 BOOT0 下拉
+- 要出验证板 / 核心板 / 传感器底板
+- 审一张别人画的 F103 原理图，找漏项
+
+## 工作流
+
+### Step 0 — 先问 5 个问题（决定要搬多少）
+
+| 问题 | 影响 |
+|---|---|
+| 用内部 RC 还是外部晶振？ | 内部 HSI 精度 ±1%，USB/CAN/高波特率串口 **必须** 用 HSE |
+| 要不要 RTC 备份域？ | 决定 VBAT 接法 + 是否加 32.768kHz（LSE） |
+| 用 USB 吗？ | PA11/PA12 要留 ESD、可能要串 22Ω |
+| 用 CAN 吗？ | PA11/PA12 或 PB8/PB9，需外部收发器 |
+| 有没有模拟量采集？ | VDDA 要 LC/磁珠隔离 + 独立滤波，ADC 参考才稳 |
+
+没问清就搬，后面 90% 要返工。
+
+### Step 1 — 定型电源与去耦
+
+读 [references/power-and-decoupling.md](references/power-and-decoupling.md)。
+铁律：**每个 VDD 引脚各配一个 100nF，不许几个脚共用一个。**
+
+### Step 2 — 定型时钟与复位
+
+读 [references/clock-and-reset.md](references/clock-and-reset.md)。
+记两个数：HSE 负载电容 `C = 2 × (CL − Cstray)`，NRST 上拉 10kΩ + 100nF 到地。
+
+### Step 3 — 定型 BOOT 与调试口
+
+读 [references/boot-and-swd.md](references/boot-and-swd.md)。
+铁律：**BOOT0 必须 10kΩ 下拉**，悬空是「偶发不进 Flash / 上电随机」的头号元凶。
+
+### Step 4 — 分配 IO
+
+读 [references/pinout-lqfp48.md](references/pinout-lqfp48.md)，把项目用的外设对到引脚上，写进蓝图。
+注意三个坑：PA13/PA14 是 SWD 不能占；PB3/PB4/PA15 默认是 JTAG，要用得先关 JTAG；PC13/14/15 驱动能力弱。
+
+### Step 5 — 生成/修改蓝图
+
+复制 [assets/mcu-core.blueprint.json](assets/mcu-core.blueprint.json)，改 `components` 坐标、`nets` 网络表。
+蓝图是「机读的原理图」，也是这个技能唯一的复用载体——改它，不用改脚本。
+
+### Step 6 — 校验
+
+```bash
+node scripts/validate-blueprint.mjs assets/mcu-core.blueprint.json
+```
+
+会检查：电源脚是否都上了网、BOOT0 是否有下拉、NRST 是否有上拉、晶振是否配了负载电容、
+每个 VDD 是否有独立去耦、有没有把 SWD 脚占作普通 IO。**校验不过就别往下走。**
+
+### Step 7 — 落到 EDA
+
+两条路，选一条：
+
+**A. 嘉立创EDA 自动放置**（需 EasyEDA 专业版 + 桥接扩展，见 [scripts/easyeda/README.md](scripts/easyeda/README.md)）
+```bash
+node scripts/easyeda/place-mcu-core.js --blueprint assets/mcu-core.blueprint.json --print
+```
+把输出的代码块贴进桥接 `/execute`，元件按蓝图一次性摆好，并导出接线清单。
+
+**B. 手工照抄**
+按 [references/bom-minimal.md](references/bom-minimal.md) 的 BOM 摆件，按蓝图里的 `nets` 连线，
+网络名一个字母都别改（改了就失去可移植性）。
+
+### Step 8 — 画 PCB
+
+读 [references/pcb-layout-rules.md](references/pcb-layout-rules.md)。先摆去耦和晶振，再考虑别的。
+
+### Step 9 — 过移植检查清单
+
+[references/porting-checklist.md](references/porting-checklist.md)，逐项打勾。这是唯一能防止「板子回来不启动」的东西。
+
+## 目录说明
+
+```
+references/   硬件规范（引脚表、电源、时钟、BOOT/SWD、BOM、PCB 规则、检查清单）
+assets/       蓝图 JSON + BOM CSV（可移植的核心资产）
+scripts/      蓝图校验 + 嘉立创EDA 自动放置
+examples/     一个完整的最小系统实例
+```
+
+## 不要做的事
+
+- 不要为了省 2 个电容把去耦合并——省的是几毛钱，赔的是整批板子
+- 不要给 VDDA 直接怼 3.3V 网络（ADC 精度直接掉到 8 位水平）
+- 不要用 HSI 做 USB/CAN——时钟偏差超 USB 容限，枚举必挂
+- 不要把 PB3/PB4 当普通 IO 用而不关 JTAG——读到的永远是 0
+- 不要在晶振下方铺铜走线——起振时间从 2ms 变 20ms 甚至不起振
