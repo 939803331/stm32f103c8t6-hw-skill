@@ -64,8 +64,23 @@ node scripts/validate-blueprint.mjs assets/mcu-core.blueprint.json
 
 零依赖，只需要 Node.js 18+。
 
-### 落到嘉立创EDA
+### 复刻一块真实板子（样例：RX_USB）
 
+`assets/reference-designs/rx-usb/design.json` 是从真实工程 `Remote_Controller / SCH_RX_USB` 抽出来的样例：
+Type-A 取电 + AMS1117-3.3 + STM32F103C8T6 + 8MHz HSE + 复位/BOOT/SWD + nRF24L01 接口，
+**23 个器件、59 根导线、18 个网络的坐标与连接全部冻结**。
+
+```bash
+# 在目标原理图页上原样重建（约 15 秒）
+node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design.json --execute --clear
+```
+
+实测复刻精度：器件 23/23、坐标 0 偏差、网表 18/18 完全一致、电源符号 29/29、注释 8/8。
+细节与已知问题见 [references/reference-design-rx-usb.md](references/reference-design-rx-usb.md)。
+
+想把**别的图**也变成样例：`tools/extract-sch.mjs`（抓）→ `tools/analyze-design.mjs`（解析）→ 得到同结构的 `design.json`。
+
+### 落到嘉立创EDA
 ```bash
 # 生成可粘贴的 EDA 代码
 node scripts/easyeda/place-mcu-core.js --blueprint assets/mcu-core.blueprint.json --print
@@ -98,9 +113,15 @@ references/
   porting-checklist.md           40 项移植检查清单（含首件验证）
 assets/
   mcu-core.blueprint.json        机读蓝图：18 个元件 + 12 个网络 + 10 条约束
+  reference-designs/rx-usb/      真实工程样例：23 器件 + 59 导线 + 18 网络，可一比一复刻
 scripts/
   validate-blueprint.mjs         蓝图校验（8 类硬性规则）
   easyeda/place-mcu-core.js      嘉立创EDA 自动放置 + 接线表导出
+  easyeda/clone-design.js        样例一比一复刻（按 LCSC 重解析库 + 分批放置 + 斜线兜底）
+tools/
+  extract-sch.mjs                从运行中的 EDA 抓取原理图（器件/导线/引脚/权威网表）
+  analyze-design.mjs             解析成 design.json（网表重建 + 交叉校验）
+  compare-sch.mjs                复刻保真度比对
 examples/
   minimal-bringup.md             从零到一个能跑的板子的完整实例
 ```

@@ -1,6 +1,11 @@
 # 嘉立创EDA(EasyEDA) 专业版接入说明
 
-`place-mcu-core.js` 把蓝图里的元件批量摆到原理图页面。原理是通过 **WebSocket 桥接**在运行中的 EDA 客户端里执行 JavaScript。
+本目录两个脚本，走桥接在运行中的 EDA 客户端里执行 JavaScript：
+
+| 脚本 | 干什么 | 输入 |
+|---|---|---|
+| `place-mcu-core.js` | 按蓝图摆放 MCU 核心电路元件，导出接线清单 | `assets/mcu-core.blueprint.json` |
+| `clone-design.js` | **一比一复刻**一份真实原理图（器件+导线+电源符号+注释） | `assets/reference-designs/*/design.json` |
 
 ## 一、准备（第一次要配）
 
@@ -102,11 +107,11 @@ const hits = await eda.lib_Device.search(c.device, undefined, undefined, undefin
 
 | 能力 | 状态 |
 |---|---|
-| 批量放置元件 | ✅ 已实现 |
-| 导出接线清单 CSV | ✅ 已实现 |
-| **自动连线** | ❌ 未实现（`SCH_PrimitiveWire.create` 是 BETA，多段线连错会整段失败） |
-| **自动打网络标签** | ❌ 当前 API 未暴露网络标签图元类 |
-| **自动 PCB 布局/布线** | ❌ 不建议全自动，去耦和晶振位置必须人看 |
+| 批量放置元件 | ✅ 已实现（`place-mcu-core.js` / `clone-design.js`） |
+| 导出接线清单 CSV | ✅ 已实现（`--export-netlist`） |
+| 自动连线 | ⚠ 部分实现：`SCH_PrimitiveWire.create` 只接受**正交**线段；斜线会被拒，需拆段或用折线图元兜底（`clone-design.js` 已处理） |
+| 自动打网络标签 | ✅ 电源/地标志 `createNetFlag` 可用；信号网络标签类仍受 API 限制 |
+| 自动 PCB 布局/布线 | ❌ 不建议全自动，去耦和晶振位置必须人看 |
 
 连线阶段：用 `--export-netlist` 导出表，在 EDA 里照表连，或用 EDA 的「网络标签」手动打。
 如果你要扩展自动连线，`SCH_PrimitiveWire.create(line, net, color, lineWidth, lineType)` 的 `line` 是
@@ -120,5 +125,30 @@ const hits = await eda.lib_Device.search(c.device, undefined, undefined, undefin
 | `桥接在，但 EDA 客户端未连接` | 扩展没加载/没重载 | 重载 EDA，确认扩展启用 |
 | `当前活动文档不是原理图` | 停在 PCB 或起始页 | 切到原理图标签页 |
 | 元件全 `not-found` | 检索词在你的库里没有 | 换成库里实际有的型号名 |
-| 执行超时（30s+） | 元件太多一次执行太久 | 分批跑，或改蓝图 `options` 只放一部分 |
+| 执行超时（30s+） | 元件太多一次执行太久 | 分批跑（`clone-design.js --batch 4` 已内置），或改蓝图 `options` 只放一部分 |
 | 放出来位置挤在一起 | 坐标没按单位换算 | 检查 `x`/`y` 是否误用了 mm |
+
+## 八、样例复刻 `clone-design.js`
+
+```bash
+# 在目标原理图页原样重建（自动分批，约 15s）
+node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design.json --execute --clear
+
+# 可选开关
+#   --page <uuid>  先切到指定页面
+#   --clear        先清空当前页（器件/导线/文本/折线）
+#   --batch N      每批器件数，默认 4
+#   --frame        额外放置图框器件（较慢，默认关）
+#   --print        只打印代码不执行
+```
+
+执行顺序：解析器件 → 分批放置（含位号/标签位置修正）→ 电源符号 → 导线（斜线兜底）→ 分区折线 → 文本。
+
+**关键实现约定**（改动前务必遵守）：
+
+| 约定 | 原因 |
+|---|---|
+| 器件一律按 **LCSC 编号**重新解析，不直接用 design.json 里的 uuid | 库器件 uuid 跨工程会漂移，硬用会卡死 30s |
+| `create` 的 rotation 传 `(360 - r) % 360` | API 旋转方向与 `getState_Rotation` 相反 |
+| 导线只发**正交**线段；斜线拆段失败后改用 `sch_PrimitivePolygon.create` 复刻 | 导线 API 拒收非正交，折线图元视觉一致 |
+| 页面图框不手动改 | 新建页自带 `Drawing-Symbol_A4`；`modifySchematicPageTitleBlock` 会报"明细表定义尚未就绪" |

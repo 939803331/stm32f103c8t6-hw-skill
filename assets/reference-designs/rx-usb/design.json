@@ -1,0 +1,3994 @@
+{
+  "schema": "stm32-hw-skill/reference-design@1",
+  "name": "RX_USB_MCU_CORE",
+  "description": "STM32F103C8T6 + USB Type-A 供电 + AMS1117-3.3 + 8MHz HSE + 复位 + BOOT0/1 + SWD + nRF24L01 接口",
+  "source": {
+    "project": "Remote_Controller",
+    "schematic": {
+      "uuid": "e12f6f30fc49cc47",
+      "name": "SCH_RX_USB"
+    },
+    "page": {
+      "uuid": "0c33f7a8a7f9fcc3",
+      "name": "P1"
+    },
+    "extractedAt": "2026-12-07T06:32:41.338Z"
+  },
+  "stats": {
+    "parts": 23,
+    "netflags": 29,
+    "wires": 59,
+    "texts": 8,
+    "polygons": 8,
+    "nets": 18,
+    "pins": 137,
+    "floatingPinCount": 24,
+    "geomMismatchCount": 0
+  },
+  "parts": [
+    {
+      "designator": "C1",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 375,
+      "y": 675,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C1",
+          "x": 355,
+          "y": 680,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 350,
+          "y": 660,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "+5V"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C2",
+      "value": "22uF",
+      "manufacturerPart": "CGA0805X5R226M250MT",
+      "lcsc": "C6119899",
+      "manufacturer": "HRE(芯声)",
+      "deviceName": "CGA0805X5R226M250MT",
+      "symbolName": "CGA0805X5R226M250MT",
+      "footprintName": "C0805",
+      "x": 395,
+      "y": 675,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "9e84b3386bd78178",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CGA0805X5R226M250MT"
+        },
+        "symbol": {
+          "uuid": "8589c3ef88820360",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CGA0805X5R226M250MT"
+        },
+        "footprint": {
+          "uuid": "3d0080f5dd5fece0",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C2",
+          "x": 395,
+          "y": 680,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 395,
+          "y": 660,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "+5V"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C3",
+      "value": "22uF",
+      "manufacturerPart": "CGA0805X5R226M250MT",
+      "lcsc": "C6119899",
+      "manufacturer": "HRE(芯声)",
+      "deviceName": "CGA0805X5R226M250MT",
+      "symbolName": "CGA0805X5R226M250MT",
+      "footprintName": "C0805",
+      "x": 520,
+      "y": 675,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "9e84b3386bd78178",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CGA0805X5R226M250MT"
+        },
+        "symbol": {
+          "uuid": "8589c3ef88820360",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CGA0805X5R226M250MT"
+        },
+        "footprint": {
+          "uuid": "3d0080f5dd5fece0",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C3",
+          "x": 525,
+          "y": 680,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 525,
+          "y": 660,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C4",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 555,
+      "y": 675,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C4",
+          "x": 560,
+          "y": 680,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 560,
+          "y": 660,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C5",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 770,
+      "y": 510,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C5",
+          "x": 785,
+          "y": 510,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 785,
+          "y": 500,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "NRST"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C8",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 105,
+      "y": 150,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C8",
+          "x": 115,
+          "y": 155,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 110,
+          "y": 135,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C9",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 145,
+      "y": 150,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C9",
+          "x": 150,
+          "y": 155,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 150,
+          "y": 135,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C10",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 185,
+      "y": 150,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C10",
+          "x": 190,
+          "y": 155,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 190,
+          "y": 135,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C11",
+      "value": "100nF",
+      "manufacturerPart": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
+      "manufacturer": "YAGEO(国巨)",
+      "deviceName": "CC0805KRX7R9BB104",
+      "symbolName": "CC0805KRX7R9BB104",
+      "footprintName": "C0805",
+      "x": 220,
+      "y": 150,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "8700c49dbabe37c9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "symbol": {
+          "uuid": "ac3a27f175c22987",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805KRX7R9BB104"
+        },
+        "footprint": {
+          "uuid": "3807958b7f780955",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C11",
+          "x": 225,
+          "y": 155,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 225,
+          "y": 135,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C15",
+      "value": "12pF",
+      "manufacturerPart": "CL10C120JB8NNNC",
+      "lcsc": "C38523",
+      "manufacturer": "SAMSUNG(三星)",
+      "deviceName": "CL10C120JB8NNNC",
+      "symbolName": "CL10C120JB8NNNC",
+      "footprintName": "C0603",
+      "x": 395,
+      "y": 490,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "dfe78d0222629e29",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10C120JB8NNNC"
+        },
+        "symbol": {
+          "uuid": "715a814de2734f4a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10C120JB8NNNC"
+        },
+        "footprint": {
+          "uuid": "295997df7e8e2c7f",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0603"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C15",
+          "x": 410,
+          "y": 485,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 410,
+          "y": 475,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "OSC_IN"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "GND"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "C16",
+      "value": "12pF",
+      "manufacturerPart": "CL10C120JB8NNNC",
+      "lcsc": "C38523",
+      "manufacturer": "SAMSUNG(三星)",
+      "deviceName": "CL10C120JB8NNNC",
+      "symbolName": "CL10C120JB8NNNC",
+      "footprintName": "C0603",
+      "x": 520,
+      "y": 470,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "dfe78d0222629e29",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10C120JB8NNNC"
+        },
+        "symbol": {
+          "uuid": "715a814de2734f4a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10C120JB8NNNC"
+        },
+        "footprint": {
+          "uuid": "295997df7e8e2c7f",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0603"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "C16",
+          "x": 535,
+          "y": 465,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 535,
+          "y": 455,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "OSC_OUT"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "H2",
+      "value": null,
+      "manufacturerPart": "B-2100S02P-A110",
+      "lcsc": "C124375",
+      "manufacturer": "Ckmtw(灿科盟)",
+      "deviceName": "B-2100S02P-A110",
+      "symbolName": "210S-1*2P L=11.6MMGold-plated black",
+      "footprintName": "HDR-TH_2P-P2.54-V-M-1",
+      "x": 1010,
+      "y": 580,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "e3ab1b6f77176eec",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "B-2100S02P-A110"
+        },
+        "symbol": {
+          "uuid": "e65083f867c76197",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "210S-1*2P L=11.6MMGold-plated black"
+        },
+        "footprint": {
+          "uuid": "5a9409913b829a7c",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "HDR-TH_2P-P2.54-V-M-1"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "H2",
+          "x": 1030,
+          "y": 585,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Manufacturer Part}",
+          "x": 920,
+          "y": 585,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "BOOT0"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "H3",
+      "value": null,
+      "manufacturerPart": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "manufacturer": "XFCN(兴飞)",
+      "deviceName": "PZ254V-11-04P",
+      "symbolName": "PZ254V-11-04P_C2691448",
+      "footprintName": "HDR-TH_4P-P2.54-V-M",
+      "x": 960,
+      "y": 545,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "cdadbcd1999462d6",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PZ254V-11-04P"
+        },
+        "symbol": {
+          "uuid": "3ea1d9fc5a36281e",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PZ254V-11-04P_C2691448"
+        },
+        "footprint": {
+          "uuid": "7bb887bd819cd851",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "HDR-TH_4P-P2.54-V-M"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "H3",
+          "x": 950,
+          "y": 570,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": 3
+        },
+        {
+          "key": "Name",
+          "value": "={Manufacturer Part}",
+          "x": 920,
+          "y": 510,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "3V3"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "SWDIO"
+        },
+        {
+          "pin": "3",
+          "pinName": "3",
+          "net": "SWCLK"
+        },
+        {
+          "pin": "4",
+          "pinName": "4",
+          "net": "GND"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "R3",
+      "value": "1.5kΩ",
+      "manufacturerPart": "0805W8F1501T5E",
+      "lcsc": "C4310",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0805W8F1501T5E",
+      "symbolName": "0805W8F1501T5E",
+      "footprintName": "R0805",
+      "x": 260,
+      "y": 670,
+      "rotation": 270,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "0bca7cd965d9c24a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1501T5E"
+        },
+        "symbol": {
+          "uuid": "58cb3841ab6ef208",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1501T5E"
+        },
+        "footprint": {
+          "uuid": "0df7161fbc2b58aa",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "R3",
+          "x": 270,
+          "y": 670,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 270,
+          "y": 660,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "D+"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "R8",
+      "value": "10kΩ",
+      "manufacturerPart": "0805W8F1002T5E",
+      "lcsc": "C17414",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0805W8F1002T5E_C17414",
+      "symbolName": "0805W8F1002T5E",
+      "footprintName": "R0805",
+      "x": 770,
+      "y": 550,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "dd123fac93beb9e9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1002T5E_C17414"
+        },
+        "symbol": {
+          "uuid": "a00f81bb714aac65",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1002T5E"
+        },
+        "footprint": {
+          "uuid": "10848dbb2eb1c979",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "R8",
+          "x": 776.5000000000001,
+          "y": 547.25,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 776.5000000000001,
+          "y": 537.25,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "NRST"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "R9",
+      "value": "10kΩ",
+      "manufacturerPart": "0805W8F1002T5E",
+      "lcsc": "C17414",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0805W8F1002T5E_C17414",
+      "symbolName": "0805W8F1002T5E",
+      "footprintName": "R0805",
+      "x": 1075,
+      "y": 520,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "dd123fac93beb9e9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1002T5E_C17414"
+        },
+        "symbol": {
+          "uuid": "a00f81bb714aac65",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1002T5E"
+        },
+        "footprint": {
+          "uuid": "10848dbb2eb1c979",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "R9",
+          "x": 1081.5,
+          "y": 517.25,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 1081.5,
+          "y": 507.25,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "BOOT1"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "R10",
+      "value": "10kΩ",
+      "manufacturerPart": "0805W8F1002T5E",
+      "lcsc": "C17414",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0805W8F1002T5E_C17414",
+      "symbolName": "0805W8F1002T5E",
+      "footprintName": "R0805",
+      "x": 1005,
+      "y": 505,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "dd123fac93beb9e9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1002T5E_C17414"
+        },
+        "symbol": {
+          "uuid": "a00f81bb714aac65",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0805W8F1002T5E"
+        },
+        "footprint": {
+          "uuid": "10848dbb2eb1c979",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "R10",
+          "x": 1010,
+          "y": 505,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Value}",
+          "x": 1010,
+          "y": 485,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "BOOT0"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "SW1",
+      "value": null,
+      "manufacturerPart": "TS-1088-AR02016",
+      "lcsc": "C720477",
+      "manufacturer": "XUNPU(讯普)",
+      "deviceName": "TS-1088-AR02016",
+      "symbolName": "TS-1088-AR02016",
+      "footprintName": "SW-SMD_L3.9-W3.0-P4.45",
+      "x": 710,
+      "y": 490,
+      "rotation": 90,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "76f46deb2c9c3f77",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TS-1088-AR02016"
+        },
+        "symbol": {
+          "uuid": "32ab9da2e0bd617f",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TS-1088-AR02016"
+        },
+        "footprint": {
+          "uuid": "24784de49b7b8208",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SW-SMD_L3.9-W3.0-P4.45"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "SW1",
+          "x": 715,
+          "y": 485,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "={Manufacturer Part}",
+          "x": 715,
+          "y": 490,
+          "rotation": 0,
+          "valueVisible": null,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "2",
+          "net": "NRST"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "U1",
+      "value": null,
+      "manufacturerPart": "AMS1117-3.3",
+      "lcsc": "C6186",
+      "manufacturer": "Advanced Monolithic Systems",
+      "deviceName": "AMS1117-3.3_C6186",
+      "symbolName": "AMS1117-3.3",
+      "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "x": 460,
+      "y": 740,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "14301d6a7bda9b88",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "AMS1117-3.3_C6186"
+        },
+        "symbol": {
+          "uuid": "a0edea873e8cde63",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "AMS1117-3.3"
+        },
+        "footprint": {
+          "uuid": "a34717739649be6f",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"
+        }
+      },
+      "labels": [
+        {
+          "key": "Name",
+          "value": "={Manufacturer Part}",
+          "x": 425,
+          "y": 710,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": 6.75,
+          "alignMode": 3
+        },
+        {
+          "key": "Designator",
+          "value": "U1",
+          "x": 425,
+          "y": 760,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": 6.75,
+          "alignMode": 3
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "GND",
+          "net": "+5V"
+        },
+        {
+          "pin": "2",
+          "pinName": "VOUT",
+          "net": "3V3"
+        },
+        {
+          "pin": "3",
+          "pinName": "VIN",
+          "net": "GND"
+        },
+        {
+          "pin": "4",
+          "pinName": "VOUT",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "U3",
+      "value": null,
+      "manufacturerPart": "STM32F103C8T6",
+      "lcsc": "C8734",
+      "manufacturer": "ST(意法半导体)",
+      "deviceName": "STM32F103C8T6",
+      "symbolName": "STM32F103C8T6",
+      "footprintName": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL",
+      "x": 160,
+      "y": 370,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "7c7458aeac03c9ca",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "STM32F103C8T6"
+        },
+        "symbol": {
+          "uuid": "53a84036c13594f2",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "STM32F103C8T6"
+        },
+        "footprint": {
+          "uuid": "38d2ff6a5d7f3005",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "U3",
+          "x": 85,
+          "y": 495,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": 3
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "VBAT",
+          "net": "3V3"
+        },
+        {
+          "pin": "5",
+          "pinName": "PD0-OSC_IN",
+          "net": "OSC_IN"
+        },
+        {
+          "pin": "6",
+          "pinName": "PD1-OSC_OUT",
+          "net": "OSC_OUT"
+        },
+        {
+          "pin": "7",
+          "pinName": "NRST",
+          "net": "NRST"
+        },
+        {
+          "pin": "8",
+          "pinName": "VSSA",
+          "net": "GND"
+        },
+        {
+          "pin": "9",
+          "pinName": "VDDA",
+          "net": "3V3"
+        },
+        {
+          "pin": "12",
+          "pinName": "PA2",
+          "net": "NRF_IRQ"
+        },
+        {
+          "pin": "13",
+          "pinName": "PA3",
+          "net": "NRF_CE"
+        },
+        {
+          "pin": "14",
+          "pinName": "PA4",
+          "net": "NRF_CSN"
+        },
+        {
+          "pin": "15",
+          "pinName": "PA5",
+          "net": "NRF_SCK"
+        },
+        {
+          "pin": "16",
+          "pinName": "PA6",
+          "net": "NRF_MISO"
+        },
+        {
+          "pin": "17",
+          "pinName": "PA7",
+          "net": "NRF_MOSI"
+        },
+        {
+          "pin": "20",
+          "pinName": "PB2",
+          "net": "BOOT1"
+        },
+        {
+          "pin": "23",
+          "pinName": "VSS_1",
+          "net": "GND"
+        },
+        {
+          "pin": "24",
+          "pinName": "VDD_1",
+          "net": "3V3"
+        },
+        {
+          "pin": "32",
+          "pinName": "PA11",
+          "net": "D-"
+        },
+        {
+          "pin": "33",
+          "pinName": "PA12",
+          "net": "D+"
+        },
+        {
+          "pin": "34",
+          "pinName": "PA13",
+          "net": "SWDIO"
+        },
+        {
+          "pin": "35",
+          "pinName": "VSS_2",
+          "net": "GND"
+        },
+        {
+          "pin": "36",
+          "pinName": "VDD_2",
+          "net": "3V3"
+        },
+        {
+          "pin": "37",
+          "pinName": "PA14",
+          "net": "SWCLK"
+        },
+        {
+          "pin": "44",
+          "pinName": "BOOT0",
+          "net": "BOOT0"
+        },
+        {
+          "pin": "47",
+          "pinName": "VSS_3",
+          "net": "GND"
+        },
+        {
+          "pin": "48",
+          "pinName": "VDD_3",
+          "net": "3V3"
+        }
+      ],
+      "floatingPins": [
+        "2:PC13-TAMPER-RTC",
+        "3:PC14-OSC32_IN",
+        "4:PC15-OSC32_OUT",
+        "10:PA0-WKUP",
+        "11:PA1",
+        "18:PB0",
+        "19:PB1",
+        "21:PB10",
+        "22:PB11",
+        "25:PB12",
+        "26:PB13",
+        "27:PB14",
+        "28:PB15",
+        "29:PA8",
+        "30:PA9",
+        "31:PA10",
+        "38:PA15",
+        "39:PB3",
+        "40:PB4",
+        "41:PB5",
+        "42:PB6",
+        "43:PB7",
+        "45:PB8",
+        "46:PB9"
+      ]
+    },
+    {
+      "designator": "U4",
+      "value": null,
+      "manufacturerPart": null,
+      "lcsc": null,
+      "manufacturer": null,
+      "deviceName": "NRF24L01",
+      "symbolName": "NRF24L01",
+      "footprintName": "NRF24L01",
+      "x": 845,
+      "y": 730,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "7626a51dc9aa138f",
+          "libraryUuid": "1dba527f94ec49d3b41b5c2e98d5a85e",
+          "name": "NRF24L01"
+        },
+        "symbol": {
+          "uuid": "bf8c2dbf544c0dd9",
+          "libraryUuid": "1dba527f94ec49d3b41b5c2e98d5a85e",
+          "name": "NRF24L01"
+        },
+        "footprint": {
+          "uuid": "e9388942970918e7",
+          "libraryUuid": "1dba527f94ec49d3b41b5c2e98d5a85e",
+          "name": "NRF24L01"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "U4",
+          "x": 840,
+          "y": 775,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        },
+        {
+          "key": "Name",
+          "value": "NRF24L01",
+          "x": 840,
+          "y": 675,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": 6.75,
+          "alignMode": 3
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "pinName": "VDD",
+          "net": "3V3"
+        },
+        {
+          "pin": "3",
+          "pinName": "CE",
+          "net": "NRF_CE"
+        },
+        {
+          "pin": "4",
+          "pinName": "CSN",
+          "net": "NRF_CSN"
+        },
+        {
+          "pin": "5",
+          "pinName": "SCK",
+          "net": "NRF_SCK"
+        },
+        {
+          "pin": "6",
+          "pinName": "MOSI",
+          "net": "NRF_MOSI"
+        },
+        {
+          "pin": "7",
+          "pinName": "MISO",
+          "net": "NRF_MISO"
+        },
+        {
+          "pin": "8",
+          "pinName": "IRQ",
+          "net": "NRF_IRQ"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "USB1",
+      "value": null,
+      "manufacturerPart": "AM90",
+      "lcsc": "C404965",
+      "manufacturer": "SHOU HAN(首韩)",
+      "deviceName": "AM90",
+      "symbolName": "AM90",
+      "footprintName": "USB-AM-TH_AM90",
+      "x": 110,
+      "y": 695,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "943fec5663f25750",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "AM90"
+        },
+        "symbol": {
+          "uuid": "e36543486dd42809",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "AM90"
+        },
+        "footprint": {
+          "uuid": "795ebb93093f2e0f",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "USB-AM-TH_AM90"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "USB1",
+          "x": 95,
+          "y": 745,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": 3
+        },
+        {
+          "key": "Name",
+          "value": "={Manufacturer Part}",
+          "x": 70,
+          "y": 695,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "VCC",
+          "net": "+5V"
+        },
+        {
+          "pin": "2",
+          "pinName": "D-",
+          "net": "D-"
+        },
+        {
+          "pin": "3",
+          "pinName": "D+",
+          "net": "D+"
+        },
+        {
+          "pin": "4",
+          "pinName": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "MH1",
+          "pinName": "MH1",
+          "net": "GND"
+        },
+        {
+          "pin": "MH2",
+          "pinName": "MH2",
+          "net": "GND"
+        }
+      ],
+      "floatingPins": []
+    },
+    {
+      "designator": "X1",
+      "value": "8MHz",
+      "manufacturerPart": "XL2EL89COI-111YLC-8M",
+      "lcsc": "C2973805",
+      "manufacturer": "YXC(扬兴晶振)",
+      "deviceName": "XL2EL89COI-111YLC-8M",
+      "symbolName": "XL2EL89COI-111YLC-8M",
+      "footprintName": "CRYSTAL-SMD_4P-L3.2-W2.5-BL-1",
+      "x": 465,
+      "y": 485,
+      "rotation": 0,
+      "mirror": false,
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "library": {
+        "component": {
+          "uuid": "f6d85053bcac9bc3",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "XL2EL89COI-111YLC-8M"
+        },
+        "symbol": {
+          "uuid": "ce6895e12c72a761",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "XL2EL89COI-111YLC-8M"
+        },
+        "footprint": {
+          "uuid": "91214203e2e692bd",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CRYSTAL-SMD_4P-L3.2-W2.5-BL-1"
+        }
+      },
+      "labels": [
+        {
+          "key": "Designator",
+          "value": "X1",
+          "x": 445,
+          "y": 505,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": 3
+        },
+        {
+          "key": "Value",
+          "value": "8MHz",
+          "x": 445,
+          "y": 445,
+          "rotation": 0,
+          "valueVisible": true,
+          "fontSize": null,
+          "alignMode": null
+        }
+      ],
+      "nets": [
+        {
+          "pin": "1",
+          "pinName": "1",
+          "net": "OSC_IN"
+        },
+        {
+          "pin": "2",
+          "pinName": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "3",
+          "pinName": "3",
+          "net": "OSC_OUT"
+        },
+        {
+          "pin": "4",
+          "pinName": "GND",
+          "net": "GND"
+        }
+      ],
+      "floatingPins": []
+    }
+  ],
+  "frame": {
+    "library": {
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "acff7c743ab56292",
+      "name": "Drawing-Symbol_A4"
+    },
+    "x": 0,
+    "y": 0,
+    "rotation": 0,
+    "attrs": {
+      "Company": "嘉立创EDA",
+      "Version": "V1.0",
+      "Page Size": "A4",
+      "Border": "1",
+      "Title Block Position": "3",
+      "Size": "A4",
+      "Width": "1170",
+      "Height": "825",
+      "Region Start": "1",
+      "X Region Count": "6",
+      "Y Region Count": "4",
+      "Blade Width": "10",
+      "Title Block": "1"
+    }
+  },
+  "netflags": [
+    {
+      "net": "+5V",
+      "x": 190,
+      "y": 745,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "+5V",
+      "x": 355,
+      "y": 750,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 770,
+      "y": 695,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 190,
+      "y": 660,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 50,
+      "y": 700,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 50,
+      "y": 415,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 45,
+      "y": 265,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 270,
+      "y": 475,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 270,
+      "y": 355,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 770,
+      "y": 765,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 910,
+      "y": 530,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 575,
+      "y": 740,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 260,
+      "y": 645,
+      "rotation": 180,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 105,
+      "y": 170,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 50,
+      "y": 505,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 35,
+      "y": 405,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 40,
+      "y": 255,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 280,
+      "y": 485,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 280,
+      "y": 365,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 770,
+      "y": 570,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 910,
+      "y": 560,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 1045,
+      "y": 560,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 455,
+      "y": 640,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 495,
+      "y": 455,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 370,
+      "y": 515,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 105,
+      "y": 130,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 770,
+      "y": 445,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 1005,
+      "y": 480,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 1075,
+      "y": 495,
+      "rotation": 0,
+      "mirror": true
+    }
+  ],
+  "wires": [
+    {
+      "line": [
+        190,
+        715,
+        150,
+        715,
+        190,
+        745,
+        190,
+        715
+      ],
+      "net": "+5V",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        190,
+        685,
+        190,
+        660,
+        150,
+        685,
+        190,
+        685
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        150,
+        705,
+        255,
+        705
+      ],
+      "net": "D-",
+      "originalNet": "D-",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        260,
+        695,
+        260,
+        690,
+        150,
+        695,
+        260,
+        695
+      ],
+      "net": "D+",
+      "originalNet": "D+",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        50,
+        745,
+        110,
+        745,
+        50,
+        655,
+        50,
+        700,
+        50,
+        655,
+        110,
+        655,
+        50,
+        700,
+        50,
+        745
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        415,
+        655,
+        414.99999999999994,
+        730,
+        415,
+        655,
+        455,
+        655,
+        455,
+        655,
+        455,
+        640,
+        455,
+        655,
+        520,
+        655,
+        555,
+        655,
+        520,
+        655,
+        415,
+        655,
+        395,
+        655,
+        375,
+        655,
+        395,
+        655
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        395,
+        750,
+        414.99999999999994,
+        750,
+        395,
+        750,
+        395,
+        695,
+        395,
+        750,
+        375,
+        750,
+        375,
+        750,
+        375,
+        695,
+        375,
+        750,
+        355,
+        750
+      ],
+      "net": "+5V",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        520,
+        740,
+        504.99999999999994,
+        740,
+        520,
+        740,
+        520,
+        695,
+        520,
+        740,
+        555,
+        740,
+        555,
+        740,
+        555,
+        695,
+        555,
+        740,
+        575,
+        740,
+        520,
+        740,
+        520,
+        775,
+        520,
+        775,
+        410,
+        775,
+        410,
+        775,
+        410,
+        740,
+        410,
+        740,
+        415,
+        740
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        260,
+        645,
+        260,
+        650
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        185,
+        130,
+        220,
+        130,
+        105,
+        130,
+        145,
+        130.00000000000045,
+        145,
+        130.00000000000045,
+        185,
+        130
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        185,
+        170,
+        220,
+        170,
+        105,
+        170,
+        145,
+        170,
+        145,
+        170,
+        185,
+        170
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        50,
+        505,
+        50,
+        485,
+        50,
+        485,
+        75,
+        485
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        35,
+        445,
+        75,
+        445
+      ],
+      "net": "OSC_IN",
+      "originalNet": "OSC_IN",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        35,
+        435,
+        75,
+        435
+      ],
+      "net": "OSC_OUT",
+      "originalNet": "OSC_OUT",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        75,
+        425,
+        35,
+        425
+      ],
+      "net": "NRST",
+      "originalNet": "NRST",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        75,
+        415,
+        50,
+        415
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        35,
+        405,
+        75,
+        405
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        75,
+        265,
+        45,
+        265
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        75,
+        255,
+        40,
+        255
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        485,
+        280,
+        485
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        475,
+        270,
+        475
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        445,
+        280,
+        445
+      ],
+      "net": "BOOT0",
+      "originalNet": "BOOT0",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        365,
+        280,
+        365
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        355,
+        270,
+        355
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        335,
+        280,
+        335
+      ],
+      "net": "D+",
+      "originalNet": "D+",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        325,
+        280,
+        325
+      ],
+      "net": "D-",
+      "originalNet": "D-",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        30,
+        375,
+        75,
+        375
+      ],
+      "net": "NRF_IRQ",
+      "originalNet": "NRF_IRQ",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        30,
+        365,
+        75,
+        365
+      ],
+      "net": "NRF_CE",
+      "originalNet": "NRF_CE",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        30,
+        355,
+        75,
+        355
+      ],
+      "net": "NRF_CSN",
+      "originalNet": "NRF_CSN",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        30,
+        345,
+        75,
+        345
+      ],
+      "net": "NRF_SCK",
+      "originalNet": "NRF_SCK",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        30,
+        335,
+        75,
+        335
+      ],
+      "net": "NRF_MISO",
+      "originalNet": "NRF_MISO",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        30,
+        325,
+        75,
+        325
+      ],
+      "net": "NRF_MOSI",
+      "originalNet": "NRF_MOSI",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        75,
+        295,
+        35,
+        295
+      ],
+      "net": "BOOT1",
+      "originalNet": "BOOT1",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        280,
+        345,
+        245,
+        345
+      ],
+      "net": "SWDIO",
+      "originalNet": "SWDIO",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        245,
+        375,
+        280,
+        375
+      ],
+      "net": "SWCLK",
+      "originalNet": "SWCLK",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        725,
+        775,
+        725
+      ],
+      "net": "NRF_SCK",
+      "originalNet": "NRF_SCK",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        735,
+        775,
+        735
+      ],
+      "net": "NRF_MOSI",
+      "originalNet": "NRF_MOSI",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        745,
+        775,
+        745
+      ],
+      "net": "NRF_MISO",
+      "originalNet": "NRF_MISO",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        755,
+        775,
+        755
+      ],
+      "net": "NRF_IRQ",
+      "originalNet": "NRF_IRQ",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        715,
+        775,
+        715
+      ],
+      "net": "NRF_CSN",
+      "originalNet": "NRF_CSN",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        705,
+        775,
+        705
+      ],
+      "net": "NRF_CE",
+      "originalNet": "NRF_CE",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        765,
+        770,
+        765
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        820,
+        695,
+        769.9999999999999,
+        695
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        495,
+        495,
+        520,
+        495,
+        520,
+        485,
+        520,
+        495,
+        520,
+        495,
+        570,
+        495
+      ],
+      "net": "OSC_OUT",
+      "originalNet": "OSC_OUT",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        340,
+        475,
+        395,
+        475,
+        435,
+        475,
+        395,
+        475
+      ],
+      "net": "OSC_IN",
+      "originalNet": "OSC_IN",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        435,
+        515,
+        435,
+        495,
+        435,
+        515,
+        395,
+        515,
+        395,
+        515,
+        395,
+        505,
+        370,
+        515,
+        395,
+        515
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        495,
+        455,
+        495,
+        475,
+        520,
+        455,
+        495,
+        455
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        1015,
+        559.9999999999999,
+        1045,
+        560
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        910,
+        560,
+        940,
+        560
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        910,
+        530,
+        940,
+        530
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        1005,
+        560,
+        1005,
+        525
+      ],
+      "net": "BOOT0",
+      "originalNet": "BOOT0",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        910,
+        540,
+        940,
+        540
+      ],
+      "net": "SWCLK",
+      "originalNet": "SWCLK",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        910,
+        550,
+        940,
+        550
+      ],
+      "net": "SWDIO",
+      "originalNet": "SWDIO",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        1075,
+        500,
+        1075,
+        495
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        1075,
+        540,
+        1075,
+        555
+      ],
+      "net": "BOOT1",
+      "originalNet": "BOOT1",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        1005,
+        480,
+        1005,
+        485
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        770,
+        570,
+        770,
+        570
+      ],
+      "net": "3V3",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        710,
+        520,
+        710,
+        530,
+        710,
+        530,
+        660,
+        530,
+        770,
+        530,
+        710,
+        530
+      ],
+      "net": "NRST",
+      "originalNet": "NRST",
+      "netFromGeometry": false,
+      "lineWidth": null
+    },
+    {
+      "line": [
+        770,
+        490,
+        770,
+        450,
+        710,
+        460,
+        710,
+        450,
+        770,
+        450,
+        710,
+        450,
+        770,
+        445,
+        770,
+        450
+      ],
+      "net": "GND",
+      "originalNet": "",
+      "netFromGeometry": true,
+      "lineWidth": null
+    }
+  ],
+  "texts": [
+    {
+      "x": 60,
+      "y": 560,
+      "content": "TYPE-A电路",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 370,
+      "y": 560,
+      "content": "LDO稳压电路",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 70,
+      "y": 60,
+      "content": "SWD下载接口",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 650,
+      "y": 625,
+      "content": "NRF24L01 2.4G 无线",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 395,
+      "y": 395,
+      "content": "晶振电路",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 845,
+      "y": 415,
+      "content": "SWD下载接口",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 945,
+      "y": 380,
+      "content": "BOOT模式选择",
+      "fontSize": 30,
+      "alignMode": 3
+    },
+    {
+      "x": 690,
+      "y": 380,
+      "content": "复位电路",
+      "fontSize": 30,
+      "alignMode": 3
+    }
+  ],
+  "polygons": [
+    {
+      "line": [
+        300,
+        815,
+        300,
+        540,
+        10,
+        540
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        615,
+        815,
+        615,
+        540,
+        295,
+        540
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        300,
+        540,
+        300,
+        215,
+        10,
+        215
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        300,
+        215,
+        300,
+        10
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        615,
+        620,
+        920,
+        620,
+        920,
+        815
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        615,
+        540,
+        615,
+        390,
+        300,
+        390
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        920,
+        620,
+        1160,
+        620
+      ],
+      "lineWidth": null
+    },
+    {
+      "line": [
+        615,
+        390,
+        615,
+        365,
+        1160,
+        365
+      ],
+      "lineWidth": null
+    }
+  ],
+  "nets": {
+    "+5V": [
+      {
+        "ref": "C1",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C2",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U1",
+        "pin": "1",
+        "pinName": "GND"
+      },
+      {
+        "ref": "USB1",
+        "pin": "1",
+        "pinName": "VCC"
+      }
+    ],
+    "D-": [
+      {
+        "ref": "U3",
+        "pin": "32",
+        "pinName": "PA11"
+      },
+      {
+        "ref": "USB1",
+        "pin": "2",
+        "pinName": "D-"
+      }
+    ],
+    "D+": [
+      {
+        "ref": "R3",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "U3",
+        "pin": "33",
+        "pinName": "PA12"
+      },
+      {
+        "ref": "USB1",
+        "pin": "3",
+        "pinName": "D+"
+      }
+    ],
+    "GND": [
+      {
+        "ref": "C1",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C2",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C3",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C4",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C5",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C8",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C9",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C10",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C11",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "C15",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C16",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "H3",
+        "pin": "4",
+        "pinName": "4"
+      },
+      {
+        "ref": "R9",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "R10",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "SW1",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "U1",
+        "pin": "3",
+        "pinName": "VIN"
+      },
+      {
+        "ref": "U3",
+        "pin": "8",
+        "pinName": "VSSA"
+      },
+      {
+        "ref": "U3",
+        "pin": "23",
+        "pinName": "VSS_1"
+      },
+      {
+        "ref": "U3",
+        "pin": "35",
+        "pinName": "VSS_2"
+      },
+      {
+        "ref": "U3",
+        "pin": "47",
+        "pinName": "VSS_3"
+      },
+      {
+        "ref": "U4",
+        "pin": "1",
+        "pinName": "GND"
+      },
+      {
+        "ref": "USB1",
+        "pin": "4",
+        "pinName": "GND"
+      },
+      {
+        "ref": "USB1",
+        "pin": "MH1",
+        "pinName": "MH1"
+      },
+      {
+        "ref": "USB1",
+        "pin": "MH2",
+        "pinName": "MH2"
+      },
+      {
+        "ref": "X1",
+        "pin": "2",
+        "pinName": "GND"
+      },
+      {
+        "ref": "X1",
+        "pin": "4",
+        "pinName": "GND"
+      }
+    ],
+    "3V3": [
+      {
+        "ref": "C3",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C4",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C8",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C9",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C10",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "C11",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "H2",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "H3",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "R3",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "R8",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U1",
+        "pin": "2",
+        "pinName": "VOUT"
+      },
+      {
+        "ref": "U1",
+        "pin": "4",
+        "pinName": "VOUT"
+      },
+      {
+        "ref": "U3",
+        "pin": "1",
+        "pinName": "VBAT"
+      },
+      {
+        "ref": "U3",
+        "pin": "9",
+        "pinName": "VDDA"
+      },
+      {
+        "ref": "U3",
+        "pin": "24",
+        "pinName": "VDD_1"
+      },
+      {
+        "ref": "U3",
+        "pin": "36",
+        "pinName": "VDD_2"
+      },
+      {
+        "ref": "U3",
+        "pin": "48",
+        "pinName": "VDD_3"
+      },
+      {
+        "ref": "U4",
+        "pin": "2",
+        "pinName": "VDD"
+      }
+    ],
+    "OSC_IN": [
+      {
+        "ref": "C15",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "U3",
+        "pin": "5",
+        "pinName": "PD0-OSC_IN"
+      },
+      {
+        "ref": "X1",
+        "pin": "1",
+        "pinName": "1"
+      }
+    ],
+    "OSC_OUT": [
+      {
+        "ref": "C16",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U3",
+        "pin": "6",
+        "pinName": "PD1-OSC_OUT"
+      },
+      {
+        "ref": "X1",
+        "pin": "3",
+        "pinName": "3"
+      }
+    ],
+    "NRST": [
+      {
+        "ref": "C5",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "R8",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "SW1",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U3",
+        "pin": "7",
+        "pinName": "NRST"
+      }
+    ],
+    "NRF_IRQ": [
+      {
+        "ref": "U3",
+        "pin": "12",
+        "pinName": "PA2"
+      },
+      {
+        "ref": "U4",
+        "pin": "8",
+        "pinName": "IRQ"
+      }
+    ],
+    "NRF_CE": [
+      {
+        "ref": "U3",
+        "pin": "13",
+        "pinName": "PA3"
+      },
+      {
+        "ref": "U4",
+        "pin": "3",
+        "pinName": "CE"
+      }
+    ],
+    "NRF_CSN": [
+      {
+        "ref": "U3",
+        "pin": "14",
+        "pinName": "PA4"
+      },
+      {
+        "ref": "U4",
+        "pin": "4",
+        "pinName": "CSN"
+      }
+    ],
+    "NRF_SCK": [
+      {
+        "ref": "U3",
+        "pin": "15",
+        "pinName": "PA5"
+      },
+      {
+        "ref": "U4",
+        "pin": "5",
+        "pinName": "SCK"
+      }
+    ],
+    "NRF_MISO": [
+      {
+        "ref": "U3",
+        "pin": "16",
+        "pinName": "PA6"
+      },
+      {
+        "ref": "U4",
+        "pin": "7",
+        "pinName": "MISO"
+      }
+    ],
+    "NRF_MOSI": [
+      {
+        "ref": "U3",
+        "pin": "17",
+        "pinName": "PA7"
+      },
+      {
+        "ref": "U4",
+        "pin": "6",
+        "pinName": "MOSI"
+      }
+    ],
+    "BOOT1": [
+      {
+        "ref": "R9",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U3",
+        "pin": "20",
+        "pinName": "PB2"
+      }
+    ],
+    "SWDIO": [
+      {
+        "ref": "H3",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U3",
+        "pin": "34",
+        "pinName": "PA13"
+      }
+    ],
+    "SWCLK": [
+      {
+        "ref": "H3",
+        "pin": "3",
+        "pinName": "3"
+      },
+      {
+        "ref": "U3",
+        "pin": "37",
+        "pinName": "PA14"
+      }
+    ],
+    "BOOT0": [
+      {
+        "ref": "H2",
+        "pin": "1",
+        "pinName": "1"
+      },
+      {
+        "ref": "R10",
+        "pin": "2",
+        "pinName": "2"
+      },
+      {
+        "ref": "U3",
+        "pin": "44",
+        "pinName": "BOOT0"
+      }
+    ]
+  },
+  "floatingPins": {
+    "U3": [
+      "2:PC13-TAMPER-RTC",
+      "3:PC14-OSC32_IN",
+      "4:PC15-OSC32_OUT",
+      "10:PA0-WKUP",
+      "11:PA1",
+      "18:PB0",
+      "19:PB1",
+      "21:PB10",
+      "22:PB11",
+      "25:PB12",
+      "26:PB13",
+      "27:PB14",
+      "28:PB15",
+      "29:PA8",
+      "30:PA9",
+      "31:PA10",
+      "38:PA15",
+      "39:PB3",
+      "40:PB4",
+      "41:PB5",
+      "42:PB6",
+      "43:PB7",
+      "45:PB8",
+      "46:PB9"
+    ]
+  },
+  "geomCrossCheck": {
+    "nets": {
+      "GND": [
+        {
+          "ref": "USB1",
+          "pin": "MH2",
+          "pinName": "MH2"
+        },
+        {
+          "ref": "USB1",
+          "pin": "MH1",
+          "pinName": "MH1"
+        },
+        {
+          "ref": "USB1",
+          "pin": "4",
+          "pinName": "GND"
+        },
+        {
+          "ref": "C1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C4",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C9",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C10",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C11",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C8",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C5",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C2",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C3",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "U3",
+          "pin": "8",
+          "pinName": "VSSA"
+        },
+        {
+          "ref": "U3",
+          "pin": "23",
+          "pinName": "VSS_1"
+        },
+        {
+          "ref": "U3",
+          "pin": "35",
+          "pinName": "VSS_2"
+        },
+        {
+          "ref": "U3",
+          "pin": "47",
+          "pinName": "VSS_3"
+        },
+        {
+          "ref": "U1",
+          "pin": "3",
+          "pinName": "VIN"
+        },
+        {
+          "ref": "U4",
+          "pin": "1",
+          "pinName": "GND"
+        },
+        {
+          "ref": "X1",
+          "pin": "4",
+          "pinName": "GND"
+        },
+        {
+          "ref": "X1",
+          "pin": "2",
+          "pinName": "GND"
+        },
+        {
+          "ref": "C15",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C16",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "R10",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "R9",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "SW1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "H3",
+          "pin": "4",
+          "pinName": "4"
+        }
+      ],
+      "D+": [
+        {
+          "ref": "USB1",
+          "pin": "3",
+          "pinName": "D+"
+        },
+        {
+          "ref": "R3",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "U3",
+          "pin": "33",
+          "pinName": "PA12"
+        }
+      ],
+      "D-": [
+        {
+          "ref": "USB1",
+          "pin": "2",
+          "pinName": "D-"
+        },
+        {
+          "ref": "U3",
+          "pin": "32",
+          "pinName": "PA11"
+        }
+      ],
+      "+5V": [
+        {
+          "ref": "USB1",
+          "pin": "1",
+          "pinName": "VCC"
+        },
+        {
+          "ref": "C1",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C2",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "U1",
+          "pin": "1",
+          "pinName": "GND"
+        }
+      ],
+      "3V3": [
+        {
+          "ref": "C4",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C9",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C10",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C11",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C8",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "C3",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "R3",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "U3",
+          "pin": "1",
+          "pinName": "VBAT"
+        },
+        {
+          "ref": "U3",
+          "pin": "9",
+          "pinName": "VDDA"
+        },
+        {
+          "ref": "U3",
+          "pin": "24",
+          "pinName": "VDD_1"
+        },
+        {
+          "ref": "U3",
+          "pin": "36",
+          "pinName": "VDD_2"
+        },
+        {
+          "ref": "U3",
+          "pin": "48",
+          "pinName": "VDD_3"
+        },
+        {
+          "ref": "U1",
+          "pin": "2",
+          "pinName": "VOUT"
+        },
+        {
+          "ref": "U1",
+          "pin": "4",
+          "pinName": "VOUT"
+        },
+        {
+          "ref": "U4",
+          "pin": "2",
+          "pinName": "VDD"
+        },
+        {
+          "ref": "R8",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "H2",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "H3",
+          "pin": "1",
+          "pinName": "1"
+        }
+      ],
+      "NRST": [
+        {
+          "ref": "C5",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "U3",
+          "pin": "7",
+          "pinName": "NRST"
+        },
+        {
+          "ref": "R8",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "SW1",
+          "pin": "2",
+          "pinName": "2"
+        }
+      ],
+      "OSC_IN": [
+        {
+          "ref": "U3",
+          "pin": "5",
+          "pinName": "PD0-OSC_IN"
+        },
+        {
+          "ref": "X1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "ref": "C15",
+          "pin": "1",
+          "pinName": "1"
+        }
+      ],
+      "OSC_OUT": [
+        {
+          "ref": "U3",
+          "pin": "6",
+          "pinName": "PD1-OSC_OUT"
+        },
+        {
+          "ref": "X1",
+          "pin": "3",
+          "pinName": "3"
+        },
+        {
+          "ref": "C16",
+          "pin": "2",
+          "pinName": "2"
+        }
+      ],
+      "NRF_IRQ": [
+        {
+          "ref": "U3",
+          "pin": "12",
+          "pinName": "PA2"
+        },
+        {
+          "ref": "U4",
+          "pin": "8",
+          "pinName": "IRQ"
+        }
+      ],
+      "NRF_CE": [
+        {
+          "ref": "U3",
+          "pin": "13",
+          "pinName": "PA3"
+        },
+        {
+          "ref": "U4",
+          "pin": "3",
+          "pinName": "CE"
+        }
+      ],
+      "NRF_CSN": [
+        {
+          "ref": "U3",
+          "pin": "14",
+          "pinName": "PA4"
+        },
+        {
+          "ref": "U4",
+          "pin": "4",
+          "pinName": "CSN"
+        }
+      ],
+      "NRF_SCK": [
+        {
+          "ref": "U3",
+          "pin": "15",
+          "pinName": "PA5"
+        },
+        {
+          "ref": "U4",
+          "pin": "5",
+          "pinName": "SCK"
+        }
+      ],
+      "NRF_MISO": [
+        {
+          "ref": "U3",
+          "pin": "16",
+          "pinName": "PA6"
+        },
+        {
+          "ref": "U4",
+          "pin": "7",
+          "pinName": "MISO"
+        }
+      ],
+      "NRF_MOSI": [
+        {
+          "ref": "U3",
+          "pin": "17",
+          "pinName": "PA7"
+        },
+        {
+          "ref": "U4",
+          "pin": "6",
+          "pinName": "MOSI"
+        }
+      ],
+      "BOOT1": [
+        {
+          "ref": "U3",
+          "pin": "20",
+          "pinName": "PB2"
+        },
+        {
+          "ref": "R9",
+          "pin": "2",
+          "pinName": "2"
+        }
+      ],
+      "SWDIO": [
+        {
+          "ref": "U3",
+          "pin": "34",
+          "pinName": "PA13"
+        },
+        {
+          "ref": "H3",
+          "pin": "2",
+          "pinName": "2"
+        }
+      ],
+      "SWCLK": [
+        {
+          "ref": "U3",
+          "pin": "37",
+          "pinName": "PA14"
+        },
+        {
+          "ref": "H3",
+          "pin": "3",
+          "pinName": "3"
+        }
+      ],
+      "BOOT0": [
+        {
+          "ref": "U3",
+          "pin": "44",
+          "pinName": "BOOT0"
+        },
+        {
+          "ref": "R10",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "ref": "H2",
+          "pin": "1",
+          "pinName": "1"
+        }
+      ]
+    },
+    "mismatches": []
+  }
+}

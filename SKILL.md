@@ -3,7 +3,8 @@ name: stm32f103c8t6-hw
 description: >-
   STM32F103C8T6 最小系统硬件复用技能。把 LQFP48 的电源/去耦、HSE 晶振、复位、BOOT0、SWD 调试口
   这一套「MCU 核心电路」沉淀成可移植模块，新项目直接搬用，不必重画原理图。
-  触发词：STM32F103C8T6 / F103C8 / C8T6 / 最小系统 / 核心板 / LQFP48 / 原理图 / PCB / 移植。
+  触发词：STM32F103C8T6 / F103C8 / C8T6 / 最小系统 / 核心板 / LQFP48 / 原理图 / PCB / 移植 /
+  复刻原理图 / 复制原理图 / 照这个样例生成。
   适用场景：新建 STM32 项目、给已有底板加 MCU、把旧项目从 F103 换到新板、快速出一版验证板。
 license: MIT
 compatibility: Node.js 18+；PCB 自动化部分需嘉立创EDA(EasyEDA)专业版 + run-api-gateway 扩展
@@ -97,12 +98,41 @@ node scripts/easyeda/place-mcu-core.js --blueprint assets/mcu-core.blueprint.jso
 
 [references/porting-checklist.md](references/porting-checklist.md)，逐项打勾。这是唯一能防止「板子回来不启动」的东西。
 
+### Step 10 — 按样例一比一复刻（需要"长得跟参考板一样"时走这条）
+
+本技能带一份**金标准样例**：[references/reference-design-rx-usb.md](references/reference-design-rx-usb.md)。
+它把 `SCH_RX_USB` 那张图（Type-A 取电 + AMS1117 + F103C8T6 + 8MHz + 复位 + BOOT + SWD + nRF24L01）的
+**每个元件坐标、每根导线、每个电源符号、每条注释**都冻结在 `assets/reference-designs/rx-usb/design.json` 里。
+
+```bash
+# 在目标工程的目标原理图页上重建（先切好页面）
+node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design.json --execute --clear
+
+# 校验：器件 23/23、坐标 0 偏差、18 个网络完全一致
+node tools/extract-sch.mjs --out clone-raw.json
+node tools/compare-sch.mjs --a assets/reference-designs/rx-usb/source-raw.json --b clone-raw.json
+```
+
+**要改布局**就改 `design.json`（`parts[].x/y`、`wires[].line`），不用动脚本。
+**要把别的图也变成样例**，跑 `tools/extract-sch.mjs` → `tools/analyze-design.mjs` 就得到同结构的 design.json。
+
+复刻时踩过的坑（改脚本前必读）：
+
+| 坑 | 现象 | 处理 |
+|---|---|---|
+| 器件 uuid 跨工程漂移 | `create({libraryUuid, uuid})` 卡死 30s 或返回 undefined | 一律按 **LCSC 编号**（`lib_Device.getByLcscIds`）或器件名搜索重新解析 |
+| `create` 的 rotation 与 `getState_Rotation` 反向 | 90° 放进去变 270° | 传入 `(360 - rotation) % 360` |
+| 导线只接受正交 | 斜线段 `create failed` | 拆成简单段；斜线段退回用折线图元（视觉一致，电气靠网络名） |
+| 图框不能靠 `modifySchematicPageTitleBlock` | "明细表定义尚未就绪" | 新建页自带 `Drawing-Symbol_A4` 图框元件，别去改明细项 |
+| `setDocumentSource` 不能跨工程复制 | 图元在、但库绑定/网表全空 | 只用它读存档，复制走 `clone-design.js` |
+
 ## 目录说明
 
 ```
-references/   硬件规范（引脚表、电源、时钟、BOOT/SWD、BOM、PCB 规则、检查清单）
-assets/       蓝图 JSON + BOM CSV（可移植的核心资产）
-scripts/      蓝图校验 + 嘉立创EDA 自动放置
+references/   硬件规范（引脚表、电源、时钟、BOOT/SWD、BOM、PCB 规则、检查清单、真实样例说明）
+assets/       蓝图 JSON + BOM CSV + reference-designs/（真实工程导出的可复刻样例）
+scripts/      蓝图校验 + 嘉立创EDA 自动放置 + 样例复刻（clone-design.js）
+tools/        EDA 数据管道：抓取(extract) → 解析(analyze) → 比对(compare) → 截图(snapshot)
 examples/     一个完整的最小系统实例
 ```
 
