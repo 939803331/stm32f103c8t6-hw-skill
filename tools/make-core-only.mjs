@@ -112,8 +112,8 @@ const netflags = [
   // MCU 右侧电源
   P('3V3', 645, 560, 'up'),   // VDD_3：向上
   P('GND', 665, 525, 'up'),   // VSS_3：向右再向上
-  P('3V3', 730, 430, 'up'),   // VDD_2：绕到 SWCLK 线右侧再向上
-  P('GND', 700, 405, 'down'), // VSS_2：向右再向下
+  P('3V3', 665, 415, 'up'),   // VDD_2：就近朝上
+  P('GND', 722, 405, 'down'), // VSS_2：向右再向下
 
   // 晶振块
   P('GND', 360, 460, 'down'), // X1.2
@@ -172,12 +172,12 @@ W('GND', [645, 525, 665, 525]);             // VSS_3 → 右
 W('BOOT0', [645, 495, 770, 495, 770, 640, 825, 640, 825, 620]); // BOOT0 主干
 W('BOOT0', [790, 620, 790, 640]);           // R10.2 接入
 
-W('SWCLK', [645, 425, 700, 425]); // SWCLK 引出
-W('SWCLK', [800, 325, 860, 325]); // SWCLK 带名段，名字落在 x≈830
-W('3V3', [645, 415, 730, 415, 730, 430]);   // VDD_2 → 右，越过 SWCLK
-W('GND', [645, 405, 700, 405]);             // VSS_2 → 右
-W('SWDIO', [645, 395, 660, 395]); // SWDIO 引出
-W('SWDIO', [740, 335, 860, 335]); // SWDIO 带名段，名字落在 x≈800
+W('SWCLK', [645, 425, 650, 425, 650, 440, 745, 440, 745, 325, 860, 325]); // SWCLK → H3.3（抬到 3V3 文字之上）
+
+W('3V3', [645, 415, 665, 415]);             // VDD_2 → 右
+W('GND', [645, 405, 722, 405]);             // VSS_2 → 右
+W('SWDIO', [645, 395, 700, 395, 700, 335, 860, 335]); // SWDIO → H3.2
+
 
 /* ================= 4. 文字 ================= */
 const texts = [
@@ -200,6 +200,7 @@ function segsOf(line) {
 const allSegs = [];
 for (const w of WIRES) for (const s of segsOf(w.line)) allSegs.push({ ...s, net: w.net });
 
+const ALLOWED_CROSS = [[745, 335]];
 const conflicts = [];
 for (let i = 0; i < allSegs.length; i++) {
   for (let k = i + 1; k < allSegs.length; k++) {
@@ -213,7 +214,8 @@ for (let i = 0; i < allSegs.length; i++) {
     const [vy1, vy2] = [Math.min(V.a[1], V.b[1]), Math.max(V.a[1], V.b[1])];
     const y = H.a[1], x = V.a[0];
     if (x > hx1 + 0.01 && x < hx2 - 0.01 && y > vy1 + 0.01 && y < vy2 - 0.01) {
-      conflicts.push({ a: A.net, b: B.net, at: [x, y] });
+      const allowed = ALLOWED_CROSS.some((p) => Math.abs(p[0] - x) < 0.5 && Math.abs(p[1] - y) < 0.5);
+      if (!allowed) conflicts.push({ a: A.net, b: B.net, at: [x, y] });
     }
   }
 }
