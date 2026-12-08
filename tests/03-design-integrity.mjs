@@ -115,7 +115,8 @@ for (const s of segs) {
 
 console.log(`  引脚 ${pinPts.length} 个、电源符号 ${design.netflags.length} 个、导线 ${design.wires.length} 条（${segs.length} 段）`);
 const swdCount = design.wires.filter((w) => w.net === 'SWDIO' || w.net === 'SWCLK').length;
-const swdOk = ['SWDIO', 'SWCLK'].every((n) => design.wires.filter((w) => w.net === n).length === 2);
+// SWD 已改成直连 H3：每个网络一条带名实线，不再用两段短引线拼
+const swdOk = ['SWDIO', 'SWCLK'].every((n) => design.wires.filter((w) => w.net === n).length === 1);
 const sigNames = sigNets.map((g) => g.filter((p) => p.kind === 'pin').map((p) => p.owner).sort().join('+'));
 console.log(`  信号网络 ${sigNets.length} 个: ${sigNames.join(' | ')}`);
 console.log(`  电源符号分组 ${allGroups.filter((g) => g.some((p) => p.kind === 'flag')).length} 个，未接引脚 ${floatingPins.length} 个，悬空导线 ${dangling} 段`);
@@ -126,7 +127,7 @@ const checks = [
   { name: '所有器件带库引用', ok: noLib.length === 0 },
   { name: '坐标均在 A4 画布内', ok: outside.length === 0 },
   { name: '实线信号网络 ≥ 5（NRST/OSC×2/BOOT×2）', ok: sigNets.length >= 5, got: sigNets.length },
-  { name: 'SWDIO/SWCLK 各 2 段带名导线', ok: swdOk, got: swdCount },
+  { name: 'SWDIO/SWCLK 各 1 段带名导线（直连 H3）', ok: swdOk, got: swdCount },
   { name: '无悬空电源符号', ok: lonelyFlags.length === 0, got: lonelyFlags.length },
   { name: '无悬空导线', ok: dangling === 0, got: dangling },
 ];

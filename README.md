@@ -172,23 +172,23 @@ node tests/03-design-integrity.mjs
 对 `design-core-only.json` 做静态校验：器件清单、库引用、坐标边界，以及把导线/引脚/电源符号
 按几何位置合并后统计真正的电气网络，检出悬空导线与悬空电源符号。
 
-**预期结果**：15 器件、5 个实线信号网络、SWDIO/SWCLK 各 2 段带名导线、悬空 0，退出码 0。
+**预期结果**：15 器件、≥5 个实线信号网络、SWDIO/SWCLK 各 1 段带名导线（直连 H3）、悬空 0，退出码 0。
 
 <details>
-<summary>实际输出（2026-12-08）</summary>
+<summary>实际输出（2026-12-09）</summary>
 
 ```
 [TEST 03] 设计文件完整性 — design-core-only.json
   器件 15 个: C10 C11 C15 C16 C5 C8 C9 H2 H3 R10 R8 R9 SW1 U3 X1
-  引脚 80 个、电源符号 29 个、导线 29 条（46 段）
-  信号网络 5 个: C5+R8+SW1+U3 | C15+U3+X1 | C16+U3+X1 | H2+U3 | R9+U3
-  电源符号分组 29 个，未接引脚 37 个，悬空导线 0 段
+  引脚 80 个、电源符号 29 个、导线 27 条（49 段）
+  信号网络 7 个: C5+R8+SW1+U3 | C15+U3+X1 | C16+U3+X1 | H2+U3 | H3+U3 | H3+U3 | R9+U3
+  电源符号分组 29 个，未接引脚 33 个，悬空导线 0 段
 
   ✓ 器件 15 个且无缺失
   ✓ 所有器件带库引用
   ✓ 坐标均在 A4 画布内
-  ✓ 实线信号网络 ≥ 5（NRST/OSC×2/BOOT×2）（实测 5）
-  ✓ SWDIO/SWCLK 各 2 段带名导线（实测 4）
+  ✓ 实线信号网络 ≥ 5（NRST/OSC×2/BOOT×2）（实测 7）
+  ✓ SWDIO/SWCLK 各 1 段带名导线（直连 H3）（实测 2）
   ✓ 无悬空电源符号（实测 0）
   ✓ 无悬空导线（实测 0）
 
@@ -224,6 +224,22 @@ node tools/export-page.mjs preview.png PNG
 | `check-layout` | 重叠对数 0 |
 | `check-text` | 压线 0 处 |
 | 精简版网表 | GND 17 脚 / 3V3 12 脚 / NRST 4 脚 / OSC_IN·OUT 各 3 脚 / BOOT0 3 脚 / BOOT1·SWD 各 2 脚 |
+
+### 4.5 核心板 PCB 布局与手工布线
+
+原理图转 PCB 后，按顺序执行（**不调用自动布线**）：
+
+```bash
+node tools/pcb-layout.mjs        # 15 器件摆位，方形板 1200×1200mil
+node tools/pcb-route-manual.mjs  # 45° 手工布线：电源 0.5mm / 信号 0.254mm
+node tools/pcb-text-clean.mjs    # 显示名称、水平摆放、文字框重叠自检
+node tools/pcb-drc-summary.mjs   # DRC 分类统计
+node tools/export-pcb-view.mjs assets/reference-designs/rx-usb/core-only-pcb.png
+```
+
+**预期结果**：布局 15/15、名称位置 15 个且重叠 0 处；右侧 C8 与 R9 同为 `x=340`，
+中心距 **190mil（约 4.8mm）**；板框因 API 限制需手工绘制。
+实测规则见 [references/pcb-layout-rules.md §9](references/pcb-layout-rules.md)。
 
 ---
 
@@ -381,7 +397,7 @@ examples/
 - EDA 自动放置依赖嘉立创EDA 专业版 API（部分接口标 BETA），库检索关键词可能需按你的库调整
 - **器件 uuid 跨工程会漂移**，复刻器一律按 LCSC 编号重新解析；无 LCSC 的自定义器件会跳过并告警
 - **导线 API 只接受正交线段**，原图中的斜线用折线图元替代（视觉一致，电气由网络名保证）
-- SWD 排针 4 脚间距仅 10，SWDIO/SWCLK 保留两段短引线 + 网络名（实线必然交叉一处）
+- SWD 排针 4 脚间距仅 10，SWDIO/SWCLK 用实线直连 H3.2/H3.3，正交走线必然交叉一处（自检登记为允许交叉点 745,335）
 - 坐标是"实测样例布局"，实际按你的板框调；校验只看电气连接与版式，不看你的审美
 - 案例 4 需要本机 EDA 与桥接服务，无人值守环境只能跑案例 1–3
 

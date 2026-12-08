@@ -99,3 +99,30 @@
 - [ ] SWD 4 个信号都通到排针
 - [ ] 丝印标了 3V3/GND/SWDIO/SWCLK 和 BOOT0 跳线方向
 - [ ] 板框、定位孔、工艺边符合嘉立创要求
+
+## 9. 核心板实测布局（脚本可复现）
+
+`assets/reference-designs/rx-usb/core-only-pcb.png` 对应的 15 器件布局由
+`tools/pcb-layout.mjs` 生成，坐标是**相对 U3 中心**的 mil 值。右侧去耦与下拉电阻
+刻意保持同一 x、上下拉开，避免元件贴在一起看不清：
+
+| 器件 | 相对坐标 | 说明 |
+|---|---|---|
+| C8（VDD_1 去耦） | `(340, 160, 180°)` | 3V3 焊盘在 `(300.6, 160)` |
+| R9（BOOT1 下拉） | `(340, -30, 180°)` | BOOT1 焊盘在 `(300.6, -30)` |
+
+两者 x 相同、**中心距 190mil（约 4.8mm）**，是通过实测目视确认的下限；
+再靠近就会出现"贴在一起"的观感。C8 相对 MCU 仍算近（VDD_1 焊盘约 133mil）。
+
+改坐标后必须三处一起改，并按顺序重跑：
+
+```bash
+node tools/pcb-layout.mjs        # 摆件；C8/R9 按焊盘网络识别，识别键不会过期
+node tools/pcb-route-manual.mjs  # 45° 手工布线；同步更新 LINKS 里的焊盘坐标
+node tools/pcb-text-clean.mjs    # 名称水平摆放 + 文字框重叠自检（应为 0）
+node tools/pcb-drc-summary.mjs   # DRC 分类统计
+node tools/export-pcb-view.mjs assets/reference-designs/rx-usb/core-only-pcb.png
+```
+
+⚠️ `pcb-route-manual.mjs` 会先清空所有顶层/底层线段和过孔，但不动 `BoardOutline`；
+若板框已画在板框层，重跑布线是安全的。板框仍需手工画（API 创建 BoardOutline 会失败）。

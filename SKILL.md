@@ -93,6 +93,11 @@ node scripts/easyeda/place-mcu-core.js --blueprint assets/mcu-core.blueprint.jso
 ### Step 8 — 画 PCB
 
 读 [references/pcb-layout-rules.md](references/pcb-layout-rules.md)。先摆去耦和晶振，再考虑别的。
+核心板的摆件/45° 手工布线/文字分离脚本依次是 `tools/pcb-layout.mjs` →
+`tools/pcb-route-manual.mjs` → `tools/pcb-text-clean.mjs`；改完跑
+`tools/pcb-drc-summary.mjs` 和 `tools/export-pcb-view.mjs <png>` 复验。
+右侧 C8/R9 必须同 x 且中心距 ≥190mil，详见
+[references/pcb-layout-rules.md §9](references/pcb-layout-rules.md)。
 
 ### Step 9 — 过移植检查清单
 
