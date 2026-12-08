@@ -1,5 +1,5 @@
 /**
- * check-text.mjs — 检测文字（位号/值/型号、注释）是否压在导线上
+ * check-text.mjs — 检测文字（位号/值/型号、注释）与电源符号图形是否压在导线上
  * 用法: node tools/check-text.mjs
  */
 const exec = async (code) => {
@@ -15,7 +15,7 @@ const code = `
 const comps = await eda.sch_PrimitiveComponent.getAll();
 const wires = await eda.sch_PrimitiveWire.getAll();
 const texts = await eda.sch_PrimitiveText.getAll();
-const out = { labels: [], wires: [], texts: [] };
+const out = { labels: [], wires: [], texts: [], flags: [] };
 const safe = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
 for (const c of comps) {
   const id = c.getState_PrimitiveId();
@@ -28,6 +28,15 @@ for (const c of comps) {
     if (a.getState_ValueVisible && a.getState_ValueVisible() === false) continue;
     out.labels.push({ owner: c.getState_Designator() || c.getState_Net() || '', key: k, x, y });
   }
+}
+for (const c of comps) {
+  if (c.getState_ComponentType() !== 'netflag') continue;
+  try {
+    const r = await eda.sch_Primitive.getPrimitivesBBox([c.getState_PrimitiveId()]);
+    if (r && typeof r.maxY === 'number') {
+      out.flags.push({ net: c.getState_Net(), minX: r.minX, minY: r.minY, maxX: r.maxX, maxY: r.maxY });
+    }
+  } catch (e) {}
 }
 for (const w of wires) out.wires.push(w.getState_Line());
 for (const t of texts) out.texts.push({ x: t.getState_X(), y: t.getState_Y(), c: t.getState_Content() });
@@ -64,5 +73,16 @@ for (const t of d.texts) {
   if (segs.some((s) => hit(b, s))) bad.push({ kind: 'text-on-wire', who: t.c, at: [t.x, t.y] });
 }
 
-console.log(`标签 ${d.labels.length} 个、注释 ${d.texts.length} 条，压线 ${bad.length} 处`);
+// 电源符号图形压线
+const segHitsBox = (b, s) => {
+  const [x1, y1] = s[0], [x2, y2] = s[1];
+  if (y1 === y2) return y2 > b.minY && y2 < b.maxY && Math.max(x1, x2) > b.minX && Math.min(x1, x2) < b.maxX;
+  if (x1 === x2) return x1 > b.minX && x1 < b.maxX && Math.max(y1, y2) > b.minY && Math.min(y1, y2) < b.maxY;
+  return false;
+};
+for (const f of d.flags || []) {
+  if (segs.some((s) => segHitsBox(f, s))) bad.push({ kind: 'flag-on-wire', who: f.net, at: [Math.round((f.minX + f.maxX) / 2), Math.round((f.minY + f.maxY) / 2)] });
+}
+
+console.log(`标签 ${d.labels.length} 个、注释 ${d.texts.length} 条、电源符号 ${(d.flags || []).length} 个，压线 ${bad.length} 处`);
 for (const b of bad) console.log('  ', JSON.stringify(b));

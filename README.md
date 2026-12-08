@@ -210,7 +210,7 @@ node tools/compare-sch.mjs --a assets/reference-designs/rx-usb/source-raw.json -
 
 # 4.3 版式自检
 node tools/check-layout.mjs      # 元件包围盒重叠，应为 0
-node tools/check-text.mjs        # 文字压线，应为 0
+node tools/check-text.mjs        # 文字与电源符号压线，应为 0
 
 # 4.4 导出预览图
 node tools/export-page.mjs preview.png PNG
@@ -330,7 +330,7 @@ tools/
   compare-sch.mjs                复刻保真度比对
   make-core-only.mjs             派生纯 MCU 精简版 + 几何自检
   check-layout.mjs               元件包围盒重叠检测
-  check-text.mjs                 文字压线检测
+  check-text.mjs                 文字/电源符号压线检测
   export-page.mjs                导出原理图 PNG/PDF 预览
 examples/
   minimal-bringup.md             从零到一个能跑的板子的完整实例
