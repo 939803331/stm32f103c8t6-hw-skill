@@ -1365,7 +1365,7 @@
       "net": "3V3",
       "x": 395,
       "y": 340,
-      "rotation": 0,
+      "rotation": 180,
       "mirror": false
     },
     {

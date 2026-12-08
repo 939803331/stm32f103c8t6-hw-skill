@@ -158,10 +158,18 @@ for (const f of F) {
       const attrs = await eda.sch_PrimitiveAttribute.getAll(c.getState_PrimitiveId());
       const nm = attrs.find(a => a.getState_Key() === 'Name');
       if (nm) {
-        // 电源符号只保留图形，不显示网络名文字：文字无论朝哪都会压到相邻导线
+        // 网络名文字放在符号"朝向的外侧"，与符号延伸方向一致，水平书写
         const isGnd = /gnd/i.test(f.net);
         const up = isGnd ? (f.rotation === 180) : (f.rotation === 0);
-        await eda.sch_PrimitiveAttribute.modify(nm, { rotation: 0, x: f.x, y: up ? f.y + 14 : f.y - 14, valueVisible: false });
+        // 符号图形高度不同（3V3 约 6、GND 约 10），文字要放到图形外侧才不压
+        const off = isGnd ? 26 : 17;
+        await eda.sch_PrimitiveAttribute.modify(nm, {
+          rotation: 0,
+          x: f.x,
+          y: up ? f.y + off : f.y - off,
+          valueVisible: true,
+          keyVisible: false,
+        });
       }
     }
   } catch (e) { errs.push({ net: f.net, at: [f.x, f.y], err: String(e) }); }
