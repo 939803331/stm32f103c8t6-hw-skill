@@ -18,7 +18,7 @@
   "stats": {
     "parts": 15,
     "netflags": 29,
-    "wires": 28,
+    "wires": 29,
     "texts": 6
   },
   "parts": [
@@ -1385,7 +1385,7 @@
     {
       "net": "GND",
       "x": 445,
-      "y": 250,
+      "y": 232,
       "rotation": 0,
       "mirror": false
     },
@@ -1510,6 +1510,16 @@
         345,
         445,
         290
+      ],
+      "lineWidth": null
+    },
+    {
+      "net": "",
+      "line": [
+        445,
+        250,
+        445,
+        232
       ],
       "lineWidth": null
     },
@@ -1684,9 +1694,9 @@
     {
       "net": "SWCLK",
       "line": [
-        860,
+        800,
         325,
-        820,
+        860,
         325
       ],
       "lineWidth": null
@@ -1726,9 +1736,9 @@
     {
       "net": "SWDIO",
       "line": [
-        860,
+        740,
         335,
-        820,
+        860,
         335
       ],
       "lineWidth": null
