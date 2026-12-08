@@ -133,6 +133,7 @@ tools/
   compare-sch.mjs                复刻保真度比对
   make-core-only.mjs             派生纯 MCU 精简版（去 USB/LDO/nRF24L01）
   check-layout.mjs               图元包围盒重叠检测（排版自检）
+  check-text.mjs                 文字压线检测
   export-page.mjs                导出原理图 PNG/PDF 预览
 examples/
   minimal-bringup.md             从零到一个能跑的板子的完整实例

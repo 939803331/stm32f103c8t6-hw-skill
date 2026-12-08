@@ -121,6 +121,7 @@ node tools/compare-sch.mjs --a assets/reference-designs/rx-usb/source-raw.json -
 node tools/make-core-only.mjs     # → design-core-only.json（15 器件 / 8 网络，全导线互连）
 node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
 node tools/check-layout.mjs       # 元件包围盒重叠检测，应为 0
+node tools/check-text.mjs         # 文字压线检测，应为 0
 node tools/export-page.mjs preview.png PNG   # 导出 PNG 核对版式（截屏 API 常返回空白）
 node tools/extract-sch.mjs --out /tmp/x.json # 再核 EDA 网表：GND 16 / 3V3 12 / NRST 4 …
 ```
@@ -141,6 +142,7 @@ node tools/extract-sch.mjs --out /tmp/x.json # 再核 EDA 网表：GND 16 / 3V3 
 | `setDocumentSource` 不能跨工程复制 | 图元在、但库绑定/网表全空 | 只用它读存档，复制走 `clone-design.js` |
 | 导线不给网络名后，3V3 与 GND 整体合并 | 某条 GND 引线的**端点**落在 3V3 导线段中间（T 型短接），交点检测查不出来 | `make-core-only.mjs` 内置 T 型短接自检；改完必须再核一次 EDA 网表 |
 | 旋转元件的值跟着竖排 | R/C/SW 转 90° 后位号、值也是竖的 | 用 `LABEL_OVERRIDE` 给绝对坐标 + `rotation: 0` |
+| 电源符号自带的 3V3/GND 文字压线 | 文字总在符号外侧，而外侧往往就是引线 | 直接把 Name 设 `valueVisible: false`，只留符号图形 |
 
 ## 目录说明
 

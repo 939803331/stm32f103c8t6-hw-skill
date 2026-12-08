@@ -151,8 +151,19 @@ let n = 0; const errs = [];
 for (const f of F) {
   try {
     const kind = /gnd/i.test(f.net) ? 'Ground' : (/agnd/i.test(f.net) ? 'AnalogGround' : 'Power');
-    await eda.sch_PrimitiveComponent.createNetFlag(kind, f.net, f.x, f.y, f.rotation || 0, !!f.mirror);
+    const c = await eda.sch_PrimitiveComponent.createNetFlag(kind, f.net, f.x, f.y, f.rotation || 0, !!f.mirror);
     n++;
+    // 强制网络名文字水平，并放到符号外侧（否则侧向/倒置时文字会竖排压线）
+    if (c) {
+      const attrs = await eda.sch_PrimitiveAttribute.getAll(c.getState_PrimitiveId());
+      const nm = attrs.find(a => a.getState_Key() === 'Name');
+      if (nm) {
+        // 电源符号只保留图形，不显示网络名文字：文字无论朝哪都会压到相邻导线
+        const isGnd = /gnd/i.test(f.net);
+        const up = isGnd ? (f.rotation === 180) : (f.rotation === 0);
+        await eda.sch_PrimitiveAttribute.modify(nm, { rotation: 0, x: f.x, y: up ? f.y + 14 : f.y - 14, valueVisible: false });
+      }
+    }
   } catch (e) { errs.push({ net: f.net, at: [f.x, f.y], err: String(e) }); }
 }
 return JSON.stringify({ placed: n, total: F.length, errs });

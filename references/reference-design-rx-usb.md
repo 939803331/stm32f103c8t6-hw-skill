@@ -149,7 +149,8 @@
 | 相邻电源脚 | 符号在 x 方向错开 ≥20，避免外框相接 |
 | 器件标签 | 全部 `rotation: 0`；旋转元件（R/C/SW）的位号与值用 `LABEL_OVERRIDE` 指定绝对位置，否则会跟着元件竖排 |
 | 4P 排针（脚距 10） | SWDIO/SWCLK 保留两段短引线 + 网络名（实线必然交叉一处）；其余脚位不接电源符号 |
-| 功能块标题 | 放在块外侧 50~70 单位，字号 24，避免压元件 |
+| 功能块标题 | 放在块外侧 50~70 单位（空白区），字号 24 |
+| 电源符号文字 | **不显示**（`valueVisible: false`）。3V3/GND 文字无论朝哪都会压到相邻引线，靠符号图形区分即可 |
 
 ### 三个自检（改完必跑）
 
@@ -159,7 +160,8 @@
 |---|---|
 | 交叉 | 不同正交线段在内部相交 → 报错 |
 | T 型短接 | 某网络端点落在另一网络的线段上 → 报错（这个最容易漏，曾造成 3V3 与 GND 整体合并） |
-| 元件重叠 | 两个图元包围盒相交 → 报错 |
+| 元件重叠 | 两个图元包围盒相交 → 报错（`check-layout.mjs`） |
+| 文字压线 | 位号/值/注释的文字框与导线相交 → 报错（`check-text.mjs`） |
 
 导出后还必须用 EDA 网表核对一次，几何自检通过 ≠ 电气正确（比如导线没接到引脚端点上）。
 
@@ -168,7 +170,8 @@
 ```bash
 node tools/make-core-only.mjs                        # 由完整样例派生精简版 design
 node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
-node tools/check-layout.mjs                          # 元件包围盒重叠检测（当前 0 处）
+node tools/check-layout.mjs                          # 元件包围盒重叠（当前 0 处）
+node tools/check-text.mjs                            # 文字压线检测（当前 0 处）
 node tools/extract-sch.mjs --out /tmp/x.json         # 再核 EDA 网表：8 个网络、脚数对得上
 node tools/export-page.mjs preview.png PNG           # 导出 PNG 预览（比截屏可靠）
 ```

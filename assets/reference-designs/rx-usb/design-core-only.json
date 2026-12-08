@@ -466,8 +466,8 @@
         {
           "key": "Designator",
           "value": "C16",
-          "x": 415,
-          "y": 510,
+          "x": 382,
+          "y": 522,
           "rotation": 0,
           "valueVisible": true,
           "fontSize": null,
@@ -476,8 +476,8 @@
         {
           "key": "Name",
           "value": "={Value}",
-          "x": 415,
-          "y": 500,
+          "x": 382,
+          "y": 508,
           "rotation": 0,
           "valueVisible": true,
           "fontSize": null,
@@ -1272,64 +1272,64 @@
     },
     {
       "net": "3V3",
-      "x": 465,
-      "y": 505,
+      "x": 475,
+      "y": 560,
       "rotation": 0,
       "mirror": false
     },
     {
       "net": "GND",
-      "x": 400,
-      "y": 445,
-      "rotation": 0,
-      "mirror": false
-    },
-    {
-      "net": "3V3",
       "x": 440,
-      "y": 425,
-      "rotation": 0,
-      "mirror": false
-    },
-    {
-      "net": "GND",
-      "x": 450,
-      "y": 300,
+      "y": 440,
       "rotation": 0,
       "mirror": false
     },
     {
       "net": "3V3",
-      "x": 470,
+      "x": 465,
+      "y": 430,
+      "rotation": 180,
+      "mirror": false
+    },
+    {
+      "net": "GND",
+      "x": 455,
+      "y": 305,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "net": "3V3",
+      "x": 475,
       "y": 280,
       "rotation": 180,
       "mirror": false
     },
     {
       "net": "3V3",
-      "x": 760,
-      "y": 545,
+      "x": 645,
+      "y": 560,
       "rotation": 0,
       "mirror": false
     },
     {
       "net": "GND",
-      "x": 745,
-      "y": 505,
-      "rotation": 0,
+      "x": 665,
+      "y": 525,
+      "rotation": 180,
       "mirror": false
     },
     {
       "net": "3V3",
-      "x": 700,
-      "y": 390,
+      "x": 665,
+      "y": 415,
       "rotation": 0,
       "mirror": false
     },
     {
       "net": "GND",
-      "x": 685,
-      "y": 375,
+      "x": 680,
+      "y": 405,
       "rotation": 0,
       "mirror": false
     },
@@ -1424,10 +1424,8 @@
       "line": [
         475,
         535,
-        465,
-        535,
-        465,
-        505
+        475,
+        560
       ],
       "lineWidth": null
     },
@@ -1484,10 +1482,10 @@
       "line": [
         475,
         465,
-        400,
+        440,
         465,
-        400,
-        445
+        440,
+        440
       ],
       "lineWidth": null
     },
@@ -1496,14 +1494,10 @@
       "line": [
         475,
         455,
-        470,
+        465,
         455,
-        470,
-        445,
-        440,
-        445,
-        440,
-        425
+        465,
+        430
       ],
       "lineWidth": null
     },
@@ -1524,9 +1518,7 @@
       "line": [
         475,
         305,
-        470,
-        305,
-        470,
+        475,
         280
       ],
       "lineWidth": null
@@ -1608,10 +1600,10 @@
       "line": [
         475,
         315,
-        450,
+        455,
         315,
-        450,
-        300
+        455,
+        305
       ],
       "lineWidth": null
     },
@@ -1650,10 +1642,8 @@
       "line": [
         645,
         535,
-        760,
-        535,
-        760,
-        545
+        645,
+        560
       ],
       "lineWidth": null
     },
@@ -1662,10 +1652,8 @@
       "line": [
         645,
         525,
-        745,
-        525,
-        745,
-        505
+        665,
+        525
       ],
       "lineWidth": null
     },
@@ -1720,10 +1708,8 @@
       "line": [
         645,
         415,
-        700,
-        415,
-        700,
-        390
+        665,
+        415
       ],
       "lineWidth": null
     },
@@ -1732,10 +1718,8 @@
       "line": [
         645,
         405,
-        685,
-        405,
-        685,
-        375
+        680,
+        405
       ],
       "lineWidth": null
     },
@@ -1776,15 +1760,15 @@
       "alignMode": 4
     },
     {
-      "x": 395,
-      "y": 315,
+      "x": 300,
+      "y": 235,
       "content": "复位电路",
       "fontSize": 24,
       "alignMode": 4
     },
     {
-      "x": 300,
-      "y": 430,
+      "x": 200,
+      "y": 690,
       "content": "晶振电路",
       "fontSize": 24,
       "alignMode": 4
