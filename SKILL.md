@@ -144,6 +144,14 @@ node tools/extract-sch.mjs --out /tmp/x.json # 再核 EDA 网表：GND 16 / 3V3 
 | 旋转元件的值跟着竖排 | R/C/SW 转 90° 后位号、值也是竖的 | 用 `LABEL_OVERRIDE` 给绝对坐标 + `rotation: 0` |
 | 电源符号自带的 3V3/GND 文字压线 | 文字总在符号外侧，而外侧往往就是引线 | 直接把 Name 设 `valueVisible: false`，只留符号图形 |
 
+## 自测
+
+```bash
+node tests/run-all.mjs    # 3 个离线案例：蓝图校验 / 派生+几何自检 / 设计完整性
+```
+
+改完脚本或蓝图先跑它，全绿再动 EDA。
+
 ## 目录说明
 
 ```
@@ -151,6 +159,7 @@ references/   硬件规范（引脚表、电源、时钟、BOOT/SWD、BOM、PCB 
 assets/       蓝图 JSON + BOM CSV + reference-designs/（真实工程导出的可复刻样例）
 scripts/      蓝图校验 + 嘉立创EDA 自动放置 + 样例复刻（clone-design.js）
 tools/        EDA 数据管道：抓取(extract) → 解析(analyze) → 比对(compare) → 截图(snapshot)
+tests/        离线可跑的验收案例（蓝图校验 / 派生自检 / 设计完整性）
 examples/     一个完整的最小系统实例
 ```
 

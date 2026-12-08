@@ -122,7 +122,7 @@
 | 网络 | 连接（脚数） |
 |---|---|
 | 3V3 | C8.2 C9.2 C10.2 C11.2 H2.2 H3.1 R8.1 U3.1 U3.9 U3.24 U3.36 U3.48 — **12** |
-| GND | C5.1 C8.1 C9.1 C10.1 C11.1 C16.2 H3.4 R9.1 R10.1 SW1.1 U3.8 U3.23 U3.35 U3.47 X1.2 X1.4 — **16** |
+| GND | C5.1 C8.1 C9.1 C10.1 C11.1 **C15.2** C16.2 H3.4 R9.1 R10.1 SW1.1 U3.8 U3.23 U3.35 U3.47 X1.2 X1.4 — **17** |
 | NRST | C5.2 R8.2 SW1.2 U3.7 — **4** |
 | OSC_IN | C15.1 U3.5 X1.1 — **3** |
 | OSC_OUT | C16.1 U3.6 X1.3 — **3** |
@@ -172,6 +172,7 @@ node tools/make-core-only.mjs                        # 由完整样例派生精�
 node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
 node tools/check-layout.mjs                          # 元件包围盒重叠（当前 0 处）
 node tools/check-text.mjs                            # 文字压线检测（当前 0 处）
+node tests/run-all.mjs                               # 三个离线测试案例（3/3 通过）
 node tools/extract-sch.mjs --out /tmp/x.json         # 再核 EDA 网表：8 个网络、脚数对得上
 node tools/export-page.mjs preview.png PNG           # 导出 PNG 预览（比截屏可靠）
 ```
