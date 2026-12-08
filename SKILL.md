@@ -118,14 +118,17 @@ node tools/compare-sch.mjs --a assets/reference-designs/rx-usb/source-raw.json -
 **只要纯 MCU 最小系统**（去掉 USB 取电/LDO/nRF24L01），用派生版：
 
 ```bash
-node tools/make-core-only.mjs     # → design-core-only.json（15 器件 / 9 网络）
+node tools/make-core-only.mjs     # → design-core-only.json（15 器件 / 8 网络，全导线互连）
 node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
-node tools/check-layout.mjs       # 包围盒重叠检测，应为 0
-node tools/export-page.mjs preview.png PNG   # 导出预览图核对版式
+node tools/check-layout.mjs       # 元件包围盒重叠检测，应为 0
+node tools/export-page.mjs preview.png PNG   # 导出 PNG 核对版式（截屏 API 常返回空白）
+node tools/extract-sch.mjs --out /tmp/x.json # 再核 EDA 网表：GND 16 / 3V3 12 / NRST 4 …
 ```
 
-排版美化规则（MCU 两侧留白、信号线成列、电源符号朝向、密集排针用阶梯引线、竖排标签拉平）见
-[references/reference-design-rx-usb.md](references/reference-design-rx-usb.md#美化规则改布局时照这个来)。
+派生版是**全实线互连**：晶振、复位、BOOT0、BOOT1 都直接连到 MCU，不靠网络名拼图；
+文字全部水平（旋转元件用 `LABEL_OVERRIDE` 定绝对坐标），电源符号只用竖直朝向。
+布线规则、三项自检、每个网络的脚数见
+[references/reference-design-rx-usb.md](references/reference-design-rx-usb.md#布线规则改布局时照这个来)。
 
 复刻时踩过的坑（改脚本前必读）：
 
@@ -136,6 +139,8 @@ node tools/export-page.mjs preview.png PNG   # 导出预览图核对版式
 | 导线只接受正交 | 斜线段 `create failed` | 拆成简单段；斜线段退回用折线图元（视觉一致，电气靠网络名） |
 | 图框不能靠 `modifySchematicPageTitleBlock` | "明细表定义尚未就绪" | 新建页自带 `Drawing-Symbol_A4` 图框元件，别去改明细项 |
 | `setDocumentSource` 不能跨工程复制 | 图元在、但库绑定/网表全空 | 只用它读存档，复制走 `clone-design.js` |
+| 导线不给网络名后，3V3 与 GND 整体合并 | 某条 GND 引线的**端点**落在 3V3 导线段中间（T 型短接），交点检测查不出来 | `make-core-only.mjs` 内置 T 型短接自检；改完必须再核一次 EDA 网表 |
+| 旋转元件的值跟着竖排 | R/C/SW 转 90° 后位号、值也是竖的 | 用 `LABEL_OVERRIDE` 给绝对坐标 + `rotation: 0` |
 
 ## 目录说明
 

@@ -78,12 +78,12 @@ node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/de
 实测复刻精度：器件 23/23、坐标 0 偏差、网表 18/18 完全一致、电源符号 29/29、注释 8/8。
 细节与已知问题见 [references/reference-design-rx-usb.md](references/reference-design-rx-usb.md)。
 
-**只要纯 MCU 最小系统**（去掉 USB 取电 / LDO / nRF24L01）用派生版，15 器件、9 网络、重新排过版：
+**只要纯 MCU 最小系统**（去掉 USB 取电 / LDO / nRF24L01）用派生版：15 器件、8 网络，**全实线互连**、文字全水平：
 
 ```bash
 node tools/make-core-only.mjs
 node scripts/easyeda/clone-design.js --design assets/reference-designs/rx-usb/design-core-only.json --execute --clear
-node tools/check-layout.mjs          # 重叠检测：0
+node tools/check-layout.mjs          # 元件重叠检测：0
 node tools/export-page.mjs out.png PNG
 ```
 
