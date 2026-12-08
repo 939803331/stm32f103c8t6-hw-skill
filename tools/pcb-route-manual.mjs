@@ -62,6 +62,42 @@ return JSON.stringify({ lines: ids.length, vias: vids.length });
 const clr = JSON.parse(cl.result);
 console.log(`· 清除旧线 ${clr.lines} 条、旧过孔 ${clr.vias} 个`);
 
+/* ---------- 读全部焊盘与元件中心（相对 U3），用于计算逃逸方向 ---------- */
+const rdPad = await exec(`
+const cs = await eda.pcb_PrimitiveComponent.getAll();
+const pads = [], centers = {};
+for (const c of cs) {
+  const d = c.getState_Designator();
+  centers[d] = { x: c.getState_X(), y: c.getState_Y() };
+  const ps = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId());
+  for (const q of ps || []) pads.push({ d, net: q.getState_Net(), x: q.getState_X(), y: q.getState_Y() });
+}
+return JSON.stringify({ pads, centers });
+`);
+const padData = JSON.parse(rdPad.result);
+const allPads = padData.pads.map((p) => ({ ...p, x: p.x - O.x, y: p.y - O.y }));
+const centers = {};
+for (const [d, c] of Object.entries(padData.centers)) centers[d] = { x: c.x - O.x, y: c.y - O.y };
+
+/** 找最近焊盘 */
+function nearestPad(pt) {
+  let best = null, bd = Infinity;
+  for (const p of allPads) {
+    const dist = Math.hypot(p.x - pt[0], p.y - pt[1]);
+    if (dist < bd) { bd = dist; best = p; }
+  }
+  return best;
+}
+/** 逃逸方向：沿焊盘长轴（远离所属元件中心）*/
+function escapeOf(pad, dist = 50) {
+  const c = centers[pad.d] || { x: 0, y: 0 };
+  const dx = pad.x - c.x, dy = pad.y - c.y;
+  let ux = 0, uy = 0;
+  if (Math.abs(dx) >= Math.abs(dy)) ux = Math.sign(dx) || 1;
+  else uy = Math.sign(dy) || -1;
+  return [+(pad.x + ux * dist).toFixed(1), +(pad.y + uy * dist).toFixed(1)];
+}
+
 /* ---------- 3V3 过孔 ---------- */
 const rd2 = await exec(`
 const cs = await eda.pcb_PrimitiveComponent.getAll();
@@ -127,8 +163,20 @@ const LINKS = [
   ['$1N2182', WS, [[167.3, 29.5], [280.6, 29.5]]],
 ];
 
+/* ---------- 给信号线加焊盘逃逸段：先顺着焊盘方向走，再转 45° ---------- */
+const LINKS2 = LINKS.map(([net, w, keys]) => {
+  if (net === '3V3') return [net, w, keys]; // 3V3 端点已是过孔（本身就是逃逸点）
+  const first = nearestPad(keys[0]);
+  const last = nearestPad(keys[keys.length - 1]);
+  const out = [];
+  if (first) out.push(escapeOf(first, 55));
+  out.push(...keys);
+  if (last) out.push(escapeOf(last, 55));
+  return [net, w, out];
+});
+
 /* ---------- 展开、平移、写入 ---------- */
-const abs = LINKS.map(([net, w, keys]) => {
+const abs = LINKS2.map(([net, w, keys]) => {
   const layer = net === '3V3' ? 2 : 1;
   let path = expand(keys);
   if (net === '3V3') {
